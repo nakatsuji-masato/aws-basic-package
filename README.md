@@ -1,0 +1,2 @@
+# terraform_package
+Terraform用の基本構成パッケージ

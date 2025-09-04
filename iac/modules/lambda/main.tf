@@ -1,0 +1,66 @@
+# ----------------------------------------------------------
+# Lambda関数 module
+# ----------------------------------------------------------
+
+locals {
+  name      = "${var.prefix}_${var.environment}_${var.function_name}"
+  filePath  = "${var.filePath}${var.function_name}.zip"
+}
+
+# IAMロール作成
+resource "aws_iam_role" "lambda_role" {
+  name = "${local.name}_exec_role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Action = "sts:AssumeRole",
+        Effect = "Allow",
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+# IAMポリシー作成
+resource "aws_iam_policy" "lambda_policy" {
+  count = var.policyStatements != null ? 1 : 0
+  name = "${local.name}_policy"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = var.policyStatements
+  })
+}
+
+# 上記ロールにデフォルトのポリシーをアタッチ
+resource "aws_iam_role_policy_attachment" "lambda_basic_execution_add_policy" {
+  count = var.policyStatements != null ? 1 : 0
+  role       = aws_iam_role.lambda_role.name
+  policy_arn = aws_iam_policy.lambda_policy[count.index].arn
+}
+
+# 上記ロールにデフォルトのポリシーをアタッチ
+resource "aws_iam_role_policy_attachment" "lambda_basic_execution" {
+  role       = aws_iam_role.lambda_role.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+# Lambda関数
+resource "aws_lambda_function" "lambda" {
+  function_name = local.name
+  role          = aws_iam_role.lambda_role.arn
+  description   = var.description
+  memory_size   = var.memorySize
+  handler       = var.handler
+  runtime       = var.runtime
+  filename      = local.filePath
+  timeout       = var.timeout
+  source_code_hash = filebase64sha256(local.filePath)
+
+  environment {
+    variables = var.environment_variables
+  }
+}

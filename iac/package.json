@@ -1,0 +1,6 @@
+{
+    "scripts": {
+        "dev": "cd environments/dev && npm run",
+        "aws_login": "aws sso login --profile nktj"
+    }
+}

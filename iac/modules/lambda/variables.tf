@@ -1,0 +1,65 @@
+variable "prefix" {
+  description = "Prefix"
+  type = string
+}
+
+variable "environment" {
+  description = "環境名"
+  type = string
+}
+
+variable "policyStatements" {
+  description = "IAMポリシー設定(オプション)"
+  type = list(object({
+    Effect = string
+    Action = list(string)
+    Resource = string
+  }))
+  default = null
+}
+
+variable "function_name" {
+    description = "関数名"
+    type = string
+}
+
+variable "handler" {
+    description = "Handler (デフォルトはindex.handle)"
+    type = string
+    default = "index.handle"
+}
+
+variable "description" {
+  description = "Lambda関数の説明"
+  type = string
+  default = ""
+}
+
+variable "memorySize" {
+  description = "メモリ容量"
+  type = number
+  default = 128
+}
+
+variable "runtime" {
+  description = "ランダイム (デフォルトはnodejs22.x)"
+  type = string
+  default = "nodejs22.x"
+}
+
+variable "filePath" {
+  description = "関数Zipファイルパス"
+  type = string
+}
+
+variable "timeout" {
+  description = "タイムアウト秒数"
+  type = number
+  default = 3
+}
+
+variable "environment_variables" {
+  description = "Lambda環境変数"
+  type    = map(string)
+  default = {}
+}

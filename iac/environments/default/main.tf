@@ -1,0 +1,44 @@
+variable "environment" {
+    type = string
+}
+
+locals {
+  region = "ap-northeast-1"
+  prefix = "xxxxx"
+}
+
+# provider
+provider "aws" {
+  profile   = "nktj"
+  region    = local.region
+}
+
+# Lambda Functions
+module "lambda" {
+  source      = "./lambda"
+  environment = var.environment
+  prefix      = local.prefix
+}
+
+# API
+module "API" {
+  source      = "./api"
+  environment = var.environment
+  prefix      = local.prefix
+  lambda      = module.lambda
+}
+
+# S3
+module "S3" {
+  source      = "./s3"
+  environment = var.environment
+  prefix      = local.prefix
+  region      = local.region
+}
+
+# DynamoDB
+module "DynamoDB" {
+  source      = "./dynamodb"
+  environment = var.environment
+  prefix      = local.prefix
+}

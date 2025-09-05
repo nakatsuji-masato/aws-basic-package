@@ -1,7 +1,111 @@
 variable "prefix" {
-    type = string
+  type = string
 }
 
 variable "environment" {
-    type = string
+  type = string
+}
+
+variable "name" {
+  description = "Cognito名"
+  type        = string
+}
+
+variable "mfa_configuration" {
+  description = "MFA設定(OFF, ON, OPTIONAL)"
+  type        = string
+  default     = "OFF"  
+}
+
+variable "verification_message_template_email_option" {
+  description = "検証メッセージ 検証方法"
+  type        = string
+  default     = "CONFIRM_WITH_CODE"
+}
+
+variable "verification_message_template_email_message" {
+  description = "検証メッセージ本文"
+  type = string
+  default = "あなたの検証コードは {####} です。"
+}
+
+variable "verification_message_template_email_subject" {
+  description = "検証メッセージ件名"
+  type = string
+  default = "あなたの検証コード"
+}
+
+variable "verification_message_template_sms_message" {
+  description = "検証メッセージSMS本文"
+  type = string
+  default = "あなたの検証コードは {####} です。"
+}
+
+variable "invite_message_template_email_message" {
+  description = "招待メッセージ本文"
+  type = string
+  default = "ユーザー名は {username}、一時パスワードは {####} です。"
+}
+
+variable "invite_message_template_email_subject" {
+  description = "招待メッセージ件名"
+  type = string
+  default = "仮パスワード"
+}
+
+variable "invite_message_template_sms_message" {
+  description = "招待メッセージSMS本文"
+  type = string
+  default = "ユーザー名は {username}、一時パスワードは {####} です。"
+}
+
+variable "access_token_validity" {
+  description = "アクセストークン有効期限(時間)"
+  type = number
+  default = 1
+}
+
+variable "id_token_validity" {
+  description = "IDトークン有効期限(時間)"
+  type = number
+  default = 1
+}
+
+variable "refresh_token_validity" {
+  description = "リフレッシュトークン有効期限(日)"
+  type = number
+  default = 1
+}
+
+variable "allowed_oauth_flows" {
+  type        = list(string)
+  default     = []
+}
+
+variable "allowed_oauth_flows_user_pool_client" {
+  type        = bool
+  default     = false
+}
+
+variable "allowed_oauth_scopes" {
+  type        = list(string)
+  default     = []
+}
+
+variable "callback_urls" {
+  description = "ログイン後リダイレクトURL"
+  type        = list(string)
+  default     = []
+}
+
+variable "logout_urls" {
+  description = "ログアウト後リダイレクトURL"
+  type        = list(string)
+  default     = []
+}
+
+variable "tags" {
+  description = "割り当てるタグ情報"
+  type        = map(string)
+  default     = {}
 }

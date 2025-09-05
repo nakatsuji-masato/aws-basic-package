@@ -13,6 +13,7 @@ provider "aws" {
   region    = local.region
 }
 
+/*
 # Lambda Functions
 module "lambda" {
   source      = "./lambda"
@@ -39,6 +40,13 @@ module "S3" {
 # DynamoDB
 module "DynamoDB" {
   source      = "./dynamodb"
+  environment = var.environment
+  prefix      = local.prefix
+}
+*/
+
+module "Cognito" {
+  source      = "./cognito"
   environment = var.environment
   prefix      = local.prefix
 }

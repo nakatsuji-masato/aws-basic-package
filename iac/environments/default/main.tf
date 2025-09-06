@@ -43,10 +43,14 @@ module "DynamoDB" {
   environment = var.environment
   prefix      = local.prefix
 }
-*/
 
 module "Cognito" {
   source      = "./cognito"
   environment = var.environment
   prefix      = local.prefix
+}
+*/
+
+module "Route53" {
+  source  ="./route53" 
 }

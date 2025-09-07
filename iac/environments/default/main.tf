@@ -13,6 +13,29 @@ provider "aws" {
   region    = local.region
 }
 
+# S3
+module "S3" {
+  source      = "./s3"
+  environment = var.environment
+  prefix      = local.prefix
+  region      = local.region
+}
+
+output "o" {
+  value = module.S3.S3WebArn
+}
+
+# Route53
+module "Route53" {
+  source  ="./route53"
+  s3arn = module.S3.S3WebArn
+}
+
+# VPC
+module "VPC" {
+  source = "./vpc"
+}
+
 /*
 # Lambda Functions
 module "lambda" {
@@ -29,13 +52,7 @@ module "API" {
   lambda      = module.lambda
 }
 
-# S3
-module "S3" {
-  source      = "./s3"
-  environment = var.environment
-  prefix      = local.prefix
-  region      = local.region
-}
+
 
 # DynamoDB
 module "DynamoDB" {
@@ -50,7 +67,3 @@ module "Cognito" {
   prefix      = local.prefix
 }
 */
-
-module "Route53" {
-  source  ="./route53" 
-}

@@ -15,10 +15,10 @@ resource "aws_route53_zone" "r53" {
 # Route 53 A Record
 # ----------------------------------------------------------------
 resource "aws_route53_record" "www" {
-    for_each = toset(var.records)
+    for_each = { for index, f in var.records : index => f }
     zone_id = aws_route53_zone.r53.zone_id
     name    = each.value.name
     type    = each.value.type
     ttl     = each.value.ttl
-    records = each.value.recodes
+    records = each.value.records
 }

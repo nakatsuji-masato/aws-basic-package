@@ -1,15 +1,19 @@
 module "S3Web" {
     source      = "../../../modules/s3"
-    prefix      = var.prefix
-    environment = var.environment
   
     # バケット名
-    bucket_name = "webs"
+    bucket_name = "nktj2025.xyz"
 
     # リージョン
     region = var.region
+
+    # 静的ウェブサイトホスティングを有効化
+    # public = true
 }
 
-output "S3WebArn" {
-    value = module.S3Web.arn
+output "S3Web" {
+    value = {
+        website_domain = module.S3Web.website_domain
+        hosted_zone_id = module.S3Web.hosted_zone_id
+    }
 }

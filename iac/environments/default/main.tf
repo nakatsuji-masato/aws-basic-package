@@ -21,14 +21,11 @@ module "S3" {
   region      = local.region
 }
 
-output "o" {
-  value = module.S3.S3WebArn
-}
-
 # Route53
 module "Route53" {
   source  ="./route53"
-  s3arn = module.S3.S3WebArn
+  alias_name = module.S3.S3Web.website_domain
+  alias_zone = module.S3.S3Web.hosted_zone_id
 }
 
 # VPC

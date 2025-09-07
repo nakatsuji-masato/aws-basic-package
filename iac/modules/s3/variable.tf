@@ -1,9 +1,11 @@
 variable "prefix" {
     type = string
+    default = ""
 }
 
 variable "environment" {
     type = string
+    default = ""
 }
 
 variable "region" {
@@ -14,6 +16,12 @@ variable "region" {
 variable "bucket_name" {
     description = "S3バケット名"
     type = string
+}
+
+variable "public" {
+    description = "サイト公開設定"
+    type = bool
+    default = false
 }
 
 variable "tags_environment" {

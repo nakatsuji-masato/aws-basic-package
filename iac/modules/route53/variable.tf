@@ -19,8 +19,13 @@ variable "records" {
     type = list(object({
         type = string
         name = string
-        ttl  = number
-        records = list(string)
+        ttl  = optional(number)
+        records = optional(list(string))
+        alias = optional(object({
+            name = string
+            zone_id = string
+            evaluate_target_health = bool
+        }))
     }))
     default = []
 }

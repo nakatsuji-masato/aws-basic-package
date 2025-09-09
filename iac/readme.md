@@ -1,12 +1,35 @@
 # IaC(Terraform)の基本フォーマット
 
+Infrastracture As Code (IaC)用のディレクトリ  
+Terraformを使ってAWSのインフラ部分を管理する
+
+## 使い方
+
+まず環境準備としてTerraformがインストールされていなければそれをインストール  
+[TerraformはこちらからDL](https://developer.hashicorp.com/terraform/install)
+
+terraformコマンドを通すために環境変数を設定  
+Terraform自体を知らない場合はAI&googleて調べる
+
+後はコンソールを開いてiacディレクトリにカレントディレクトリを移動後、  
+初期化処理のコマンドなどを実行する。  
+[主なコマンド一覧を参照](#主なコマンド一覧)
+
+## 注意点
+
+Terraformでインフラを管理したら、AWSコンソール画面からのインフラ(サービス)の設定変更などは絶対にNG  
+もしAWSコンソールから変更すると整合性が取れなくなってかえってややこしくなる  
+
+仮にやってしまったとしたら``terraform import``コマンドで変更分を取り込むことはできるが  
+かなり厄介な事になるので避ける事
+
 ## ディレクトリ構成
 
 ```
 iac
  |---- environments
- |   |---- default          各ワークスペース共通モジュール
- |   |---- dev              devワークスペース
+ |   |---- default          各ワークスペース共通の実施コード領域
+ |   |---- dev              devワークスペース領域
  |
  |---- modules              各サービスごとの共通モジュール用
      |---- lambda           共通モジュール　Lambda関数用

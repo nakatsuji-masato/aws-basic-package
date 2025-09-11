@@ -5,11 +5,12 @@ variable "environment" {
 locals {
   region = "ap-northeast-1"
   prefix = "xxxxx"
+  profile = "nktj"
 }
 
 # provider
 provider "aws" {
-  profile   = "nktj"
+  profile   = local.profile
   region    = local.region
 }
 
@@ -24,15 +25,18 @@ module "S3" {
 # Route53
 module "Route53" {
   source  ="./route53"
-  alias_name = module.S3.S3Web.website_domain
-  alias_zone = module.S3.S3Web.hosted_zone_id
+  profile = local.profile
+  s3_domain_name = module.S3.S3Web.website_domain
+  s3_bucket_id = module.S3.S3Web.bucket_id
+  s3_bucket_arn = module.S3.S3Web.arn
+ # alias_zone = module.S3.S3Web.hosted_zone_id
 }
 
-# VPC
+/*
 module "VPC" {
   source = "./vpc"
 }
-
+*/
 /*
 # Lambda Functions
 module "lambda" {

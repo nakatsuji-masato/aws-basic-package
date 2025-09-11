@@ -3,7 +3,7 @@
 # ==========================================================
 
 module "Auth01" {
-    source = "../../../modules/cognito"
+    source = "../../modules/cognito"
     prefix      = var.prefix
     environment = var.environment
 

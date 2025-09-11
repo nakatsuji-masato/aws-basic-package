@@ -3,7 +3,7 @@
 # ==========================================================
 
 module "API01" {
-    source      = "../../../modules/restApi"
+    source      = "../../modules/restApi"
     prefix      = var.prefix
     environment = var.environment
 

@@ -3,7 +3,7 @@
 # ==========================================================
 
 module "lambda_Test2" {
-    source                  = "../../../modules/lambda"
+    source                  = "../../modules/lambda"
     prefix                  = var.prefix
     environment             = var.environment
     filePath                = local.filePath

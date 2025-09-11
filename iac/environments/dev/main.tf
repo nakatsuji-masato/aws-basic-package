@@ -3,6 +3,6 @@
 # ---------------------------------------
 
 module "main" {
-    source = "../default"
+    source = "../../default"
     environment = "dev"
 }

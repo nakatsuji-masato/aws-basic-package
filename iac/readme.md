@@ -44,3 +44,21 @@ npm run <workspace_name> plan
 npm run <workspace_name> apply
 ```
 
+### state操作
+
+```
+npm run <workspace_name> state
+```
+
+stateファイル内のリソース名の確認は下記
+
+```
+npm run <workspace_name> state list
+```
+
+指定リソースを削除する場合は下記
+
+```
+npm run <workspace_name> state rm <resource_name>
+```
+

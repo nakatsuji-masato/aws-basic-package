@@ -3,7 +3,7 @@
 # ==========================================================
 
 module "DDB_Table01" {
-    source = "../../../modules/dynamodb"
+    source = "../../modules/dynamodb"
     prefix      = var.prefix
     environment = var.environment
 

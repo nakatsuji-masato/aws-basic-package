@@ -3,7 +3,7 @@
 # ==========================================================
 
 module "VPC01" {
-    source  ="../../../modules/vpc"
+    source  ="../../modules/vpc"
     vpc_name = "vpc_01"
     publics = [
         {

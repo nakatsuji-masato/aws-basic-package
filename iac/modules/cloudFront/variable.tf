@@ -1,0 +1,42 @@
+variable "domain" {
+  description = "ドメイン"
+  type = string
+}
+
+variable "acm_arn" {
+  description = "ACM ARN"
+  type = string
+}
+
+variable "domain_name" {
+    type = string
+}
+
+variable "origin_id" {
+    type = string
+}
+
+variable "viewer_protocol_policy" {
+    type = string
+    default = "redirect-to-https"
+}
+
+variable "allowed_methods" {
+    type = list(string)
+    default = [ "GET", "HEAD" ]
+}
+
+variable "cached_methods" {
+    type = list(string)
+    default = [ "GET", "HEAD" ]
+}
+
+variable "s3_bucket_id" {
+    type = string
+    default = null
+}
+
+variable "s3_bucket_arn" {
+    type = string
+    default = null
+}

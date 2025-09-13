@@ -5,6 +5,8 @@ Lambda関数のビルドを合わせたモデル
 
 ## 使い方
 
+### インフラの更新
+
 Lambda関数は``/lambda``ディレクトリに任意で必要なものを設置   
 必ず``npm i ``を実行してビルド時に必要な依存パッケージをインストールする
 
@@ -17,11 +19,21 @@ blue green deploymentに対応する場合はこれを``cat``、``dog``などを
 以下コマンドを実行でデプロイされる
 
 ```bash
-$ cd ./iac
-$ npm run dev init
-$ npm run dev plan
-$ npm run dev apply
+$ npm run iac-dev init
+$ npm run iac-dev plan
+$ npm run iac-dev apply
 ```
+
+## 静的コンテンツのデプロイ
+
+``/webcontents``ディレクトリにWebで公開される静的コンテンツ一式(HTML, css、画像等)をされているので  
+変更が必要な場合はこちらを修正した後、下記のS3アップロード用コマンドを実行
+
+```bach
+$ npm run front_upload
+```
+
+自動的に差分を判断して更新される
 
 ## AWSアカウントについて
 

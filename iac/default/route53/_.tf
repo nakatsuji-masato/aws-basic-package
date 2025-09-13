@@ -11,11 +11,6 @@ variable "s3_bucket_arn" {
     type = string
 }
 
-/*
-variable "alias_zone" {
-    type = string
-}
-*/
 variable "profile" {
     type = string
 }

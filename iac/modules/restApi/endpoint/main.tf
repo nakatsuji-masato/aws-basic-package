@@ -1,15 +1,15 @@
 # リソースの定義
 resource "aws_api_gateway_resource" "resources" {
-  rest_api_id = var.api_id
-  parent_id   = var.api_root_resource_id
+  rest_api_id = var.api.id
+  parent_id   = var.api.root_resource_id 
   path_part   = var.root
 }
 
 # メソッドの定義
 resource "aws_api_gateway_method" "method" {
-  rest_api_id   = var.api_id
+  rest_api_id   = var.api.id
   resource_id   = aws_api_gateway_resource.resources.id
-  http_method   = var.method != null ? var.method : "POST"
+  http_method   = var.method
   authorization = var.authorization != null ? var.authorization : "NONE"
 }
 
@@ -17,7 +17,7 @@ resource "aws_api_gateway_method" "method" {
 resource "aws_api_gateway_method" "cors_method" {
   # corsがtrueの場合のみ実施
   count = var.cors ? 1 : 0
-  rest_api_id   = var.api_id
+  rest_api_id   = var.api.id
   resource_id   = aws_api_gateway_resource.resources.id
   http_method   = "OPTIONS"
   authorization = "NONE"
@@ -27,7 +27,7 @@ resource "aws_api_gateway_method" "cors_method" {
 resource "aws_api_gateway_integration" "options_integration" {
   # corsがtrueの場合のみ実施
   count = var.cors ? 1 : 0
-  rest_api_id   = var.api_id
+  rest_api_id   = var.api.id
   resource_id   = aws_api_gateway_resource.resources.id
   http_method   = aws_api_gateway_method.cors_method[0].http_method
   type          = "MOCK"
@@ -40,7 +40,7 @@ resource "aws_api_gateway_integration" "options_integration" {
 resource "aws_api_gateway_method_response" "options_cors_response_200" {
   # corsがtrueの場合のみ実施
   count = var.cors ? 1 : 0
-  rest_api_id   = var.api_id
+  rest_api_id   = var.api.id
   resource_id   = aws_api_gateway_resource.resources.id
   http_method   = aws_api_gateway_method.cors_method[0].http_method
   status_code   = "200"
@@ -55,13 +55,13 @@ resource "aws_api_gateway_method_response" "options_cors_response_200" {
 resource "aws_api_gateway_integration_response" "options_cors_integration_response" {
   # corsがtrueの場合のみ実施
   count = var.cors ? 1 : 0
-  rest_api_id   = var.api_id
+  rest_api_id   = var.api.id
   resource_id   = aws_api_gateway_resource.resources.id
   http_method   = aws_api_gateway_method.cors_method[0].http_method
   status_code   = aws_api_gateway_method_response.options_cors_response_200[0].status_code
   response_parameters = {
     "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'"
-    "method.response.header.Access-Control-Allow-Methods" = "'${var.method != null ? var.method : "POST"}, OPTIONS'"
+    "method.response.header.Access-Control-Allow-Methods" = "'${var.method}, OPTIONS'"
     "method.response.header.Access-Control-Allow-Origin"  = "'*'"
   }
   response_templates = {
@@ -74,19 +74,24 @@ data "aws_region" "current" {}
 
 # Lambdaとの統合設定
 resource "aws_api_gateway_integration" "lambda_integration" {
-  rest_api_id = var.api_id
+  rest_api_id = var.api.id
   resource_id = aws_api_gateway_resource.resources.id
   http_method = aws_api_gateway_method.method.http_method
   integration_http_method = "POST"
   type                    = "AWS_PROXY"
-  uri                     = "arn:aws:apigateway:${data.aws_region.current.region}:lambda:path/2015-03-31/functions/${var.lambda_arn}/invocations"
+  uri                     = "arn:aws:apigateway:${data.aws_region.current.region}:lambda:path/2015-03-31/functions/${var.lambda.arn}/invocations"
 }
+
+data "aws_caller_identity" "caller" {}
 
 # Lambda 呼び出し許可
 resource "aws_lambda_permission" "allow_apigw" {
   statement_id  = "AllowExecutionFromAPIGateway"
   action        = "lambda:InvokeFunction"
-  function_name = var.lambda_name
+  function_name = var.lambda.name
   principal     = "apigateway.amazonaws.com"
-  source_arn    = "${var.api_execution_arn}/*/*"
+  # REST APIの特定のエンドポイントからの呼び出しを許可する
+  # arn:${partition}:execute-api:${region}:${account_id}:${api_id}/${stage}/${http_method}${resource_path}
+  # stageはどのステージでも良いため*を指定
+  source_arn = "arn:aws:execute-api:${data.aws_region.current.region}:${data.aws_caller_identity.caller.account_id}:${var.api.id}/*/${aws_api_gateway_method.method.http_method}${aws_api_gateway_resource.resources.path}"
 }

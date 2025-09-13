@@ -29,7 +29,6 @@ module "Route53" {
   s3_domain_name = module.S3.S3Web.website_domain
   s3_bucket_id = module.S3.S3Web.bucket_id
   s3_bucket_arn = module.S3.S3Web.arn
- # alias_zone = module.S3.S3Web.hosted_zone_id
 }
 
 /*
@@ -37,7 +36,7 @@ module "VPC" {
   source = "./vpc"
 }
 */
-/*
+
 # Lambda Functions
 module "lambda" {
   source      = "./lambda"
@@ -52,7 +51,7 @@ module "API" {
   prefix      = local.prefix
   lambda      = module.lambda
 }
-
+/*
 
 
 # DynamoDB

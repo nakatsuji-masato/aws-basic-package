@@ -16,7 +16,7 @@ variable "description" {
     type = string
     default = ""
 }
-
+/*
 variable "endpoints" {
   description = "API Endpoints"
     type = list(object({
@@ -36,3 +36,4 @@ variable "stage" {
   type = string
   default = "dev"
 }
+*/

@@ -2,6 +2,7 @@
 # (RestAPI) API01
 # ==========================================================
 
+# API設定
 module "API01" {
     source      = "../../modules/restApi"
     prefix      = var.prefix
@@ -12,27 +13,35 @@ module "API01" {
 
     # API概要
     description = "terraformでのAPIデプロイテスト"
+}
 
-    # エンドポイント設定
-    endpoints = [
-        {
-            root = "t1"
-            method = "GET"
-            lambda = var.lambda.lambda_Test1
-            # authorization = "AWS_IAM"
-        },
-        {
-            root = "t2"
-            method = "GET"
-            lambda = var.lambda.lambda_Test2
-            # authorization = "AWS_IAM"
-        },
-        {
-            root    = "t3"
-            method  = "GET"
-            cors    = true
-            lambda  = var.lambda.lambda_Test3
-            # authorization = "AWS_IAM"
-        }
+# エンドポイント設定 
+
+# Test1
+module "API01_Test1" {
+  source                = "../../modules/restApi/endpoint"
+  api                   = module.API01
+  root                  = "test1"
+  lambda                = var.lambda.lambda_Test1
+}
+
+# Test2
+module "API01_Test2" {
+  source                = "../../modules/restApi/endpoint"
+  api                   = module.API01
+  root                  = "test2"
+  lambda                = var.lambda.lambda_Test2
+  cors                  = true
+}
+
+# APIデプロイメント
+
+module "API01_Deployment" {
+    source = "../../modules/restApi/deployment"
+    api = module.API01
+    stage = "dev"
+    depends_on = [
+        module.API01_Test1.integration,
+        module.API01_Test2.integration,
     ]
 }

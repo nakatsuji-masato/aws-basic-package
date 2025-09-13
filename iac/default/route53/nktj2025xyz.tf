@@ -47,6 +47,7 @@ module "Recode1_A" {
     name                        = "nktj2025.xyz"
     ttl                         = 3600
     alias = {
+        # 非SSLの場合は下記に変更
         # name                    = var.alias_name
         # zone_id                 = var.alias_zone
         name                    = module.Record1_CloudFront.domain_name

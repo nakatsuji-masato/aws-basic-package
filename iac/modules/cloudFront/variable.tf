@@ -40,3 +40,17 @@ variable "s3_bucket_arn" {
     type = string
     default = null
 }
+
+variable "default_root_object" {
+    type = string
+    default = "index.html"
+}
+
+variable "logging" {
+  description = "ログ出力設定"
+  type = object({
+    include_cookies = bool
+    prefix          = string
+  })
+  default = null
+}

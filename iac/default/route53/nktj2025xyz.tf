@@ -33,6 +33,11 @@ module "Record1_CloudFront" {
     depends_on = [ module.Record1_SSL ]
     s3_bucket_id = var.s3_bucket_id
     s3_bucket_arn = var.s3_bucket_arn
+    # ログ出力
+    logging = {
+      include_cookies = true
+      prefix = "logs/"
+    }
 }
 
 # Aレコード

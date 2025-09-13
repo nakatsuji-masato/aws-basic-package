@@ -1,3 +1,7 @@
+
+# AWSアカウント情報の取得
+data "aws_caller_identity" "current" {}
+
 # Origin Access Control
 resource "aws_cloudfront_origin_access_control" "oac" {
     name                              = "${var.origin_id}-oac"
@@ -7,12 +11,62 @@ resource "aws_cloudfront_origin_access_control" "oac" {
     signing_protocol                  = "sigv4"
 }
 
+# ログ用S3バケットの設定
+resource "aws_s3_bucket" "cloudfront_logs" {
+  count  = var.logging != null ? 1 : 0
+  bucket = "${var.domain}-logs-bucket"
+
+  tags = {
+    Name        = "cloudfront-logs"
+    Environment = "prod"
+  }
+}
+
+# ログ用S3バケットの所有権設定
+resource "aws_s3_bucket_ownership_controls" "cloudfront_logs_ownership" {
+  count  = var.logging != null ? 1 : 0
+  bucket = aws_s3_bucket.cloudfront_logs[count.index].id
+
+  rule {
+    # CloudFrontがログを書き込めるように、ACLを有効化します
+    object_ownership = "BucketOwnerPreferred"
+  }
+}
+
+# ログ用S3バケットのポリシー設定
+# 自分のアカウントからのみしか書き込みできない仕様
+resource "aws_s3_bucket_policy" "cloudfront_logs_policy" {
+  count  = var.logging != null ? 1 : 0
+  bucket = aws_s3_bucket.cloudfront_logs[count.index].id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "AWSCloudFrontLogsPolicy"
+        Effect    = "Allow"
+        Principal = {
+          Service = "cloudfront.amazonaws.com"
+        }
+        Action    = "s3:PutObject"
+        Resource  = [ "${aws_s3_bucket.cloudfront_logs[count.index].arn}/*" ]
+        Condition = {
+          StringEquals = {
+            # CloudFrontログを書き込むS3バケットに制限を設けるための設定
+            "AWS:SourceAccount" = "${data.aws_caller_identity.current.account_id}"
+          }
+        }
+      }
+    ]
+  })
+}
+
 resource "aws_cloudfront_distribution" "cdn" {
 
     enabled = true
 
     # デフォルトのページ
-    default_root_object = "index.html"
+    default_root_object = var.default_root_object
 
     # デフォルトのキャッシュ動作定義
     default_cache_behavior {
@@ -61,6 +115,16 @@ resource "aws_cloudfront_distribution" "cdn" {
     # ドメイン名指定
     aliases = [var.domain]
 
+    # ログ出力の設定
+    dynamic "logging_config" {
+      for_each = var.logging != null ? [var.logging] : []
+      content {
+        include_cookies = logging_config.value.include_cookies
+        bucket          = aws_s3_bucket.cloudfront_logs[0].bucket_domain_name
+        prefix          = logging_config.value.prefix
+      }
+    }
+
     restrictions {
         geo_restriction {
             restriction_type = "none"
@@ -86,7 +150,7 @@ resource "aws_s3_bucket_policy" "cloudfront_oac_policy" {
         Effect    = "Allow"
         Principal = { Service = "cloudfront.amazonaws.com" }
         Action    = "s3:GetObject"
-        Resource  = "${var.s3_bucket_arn}/*"
+        Resource  = [ "${var.s3_bucket_arn}/*" ]
         Condition = {
           StringEquals = {
             "AWS:SourceArn" = aws_cloudfront_distribution.cdn.arn
@@ -95,12 +159,4 @@ resource "aws_s3_bucket_policy" "cloudfront_oac_policy" {
       }
     ]
   })
-}
-
-output "domain_name" {
-    value = aws_cloudfront_distribution.cdn.domain_name
-}
-
-output "zone_id" {
-    value =aws_cloudfront_distribution.cdn.hosted_zone_id
 }

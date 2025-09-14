@@ -6,6 +6,8 @@ variable "prefix" {
     type = string
 }
 
-variable "lambda" {
-
-}
+variable "lambda" {}
+/*
+variable "custom_domain" {
+    type = any
+}*/

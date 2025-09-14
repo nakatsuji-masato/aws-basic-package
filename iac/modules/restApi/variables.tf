@@ -16,24 +16,26 @@ variable "description" {
     type = string
     default = ""
 }
-/*
-variable "endpoints" {
-  description = "API Endpoints"
-    type = list(object({
-    root = string
-    method = optional(string)
-    lambda = object({
-      arn = string
-      name = string
-    })
-    cors = optional(bool)
-    authorization = optional(string)
-  }))
+
+variable "domain" {
+  description = "ドメイン"
+  type = string
+  default = null
+}
+
+variable "acm_arn" {
+  description = "ACM ARN"
+  type = string
+  default = null
 }
 
 variable "stage" {
-  description = "API Stage"
+  description = "ステージ"
   type = string
-  default = "dev"
+  default = null
 }
-*/
+
+variable "custom_domain" {
+  type    = any
+  default = null
+}

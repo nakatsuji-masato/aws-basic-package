@@ -1,19 +1,21 @@
 variable "environment" {
-    type = string
+  type = string
 }
 
 locals {
-  region = "ap-northeast-1"
-  prefix = "xxxxx"
-  profile = "nktj"
+  region                = "ap-northeast-1"
+  prefix                = "nktj2025test"
+  profile               = "nktj"
+  backend_bucket_name   = "${local.prefix}-terraform-state"
 }
 
-# provider
+# プロバイダー設定
 provider "aws" {
   profile   = local.profile
   region    = local.region
 }
 
+/*
 # S3
 module "S3" {
   source      = "./s3"
@@ -21,7 +23,10 @@ module "S3" {
   prefix      = local.prefix
   region      = local.region
 }
+*/
 
+
+/*
 # Route53
 module "Route53" {
   source  ="./route53"
@@ -35,7 +40,6 @@ module "Route53" {
 module "VPC" {
   source = "./vpc"
 }
-*/
 
 # Lambda Functions
 module "lambda" {
@@ -50,6 +54,7 @@ module "API" {
   environment = var.environment
   prefix      = local.prefix
   lambda      = module.lambda
+  # custom_domain = module.Route53.API_custom_domain
 }
 /*
 

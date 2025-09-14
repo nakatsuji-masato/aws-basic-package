@@ -12,7 +12,7 @@ module "nktj2025xyz" {
 #    ドメイン取得したサービスでのDNS設定でネームサーバーを変更することを忘れずに
 #    ネームサーバーはRoute53ゾーンのNSレコード値に4つあるので、それを設定する
 
-# SSL用レコード(CNAME)
+# SSL用レコード(CNAME) nktj2025.xyz
 module "Record1_SSL" {
     source  = "../../modules/route53/recordOnSsl"
     profile = var.profile
@@ -33,6 +33,7 @@ module "Record1_CloudFront" {
     depends_on = [ module.Record1_SSL ]
     s3_bucket_id = var.s3_bucket_id
     s3_bucket_arn = var.s3_bucket_arn
+    create_s3_policy = true
     # ログ出力
     logging = {
       include_cookies = true
@@ -40,7 +41,7 @@ module "Record1_CloudFront" {
     }
 }
 
-# Aレコード
+# Aレコード nktj2025.xyz
 module "Recode1_A" {
     source                      = "../../modules/route53/record"
     route53_zone_id             = module.nktj2025xyz.zone_id
@@ -56,3 +57,16 @@ module "Recode1_A" {
     }
     depends_on = [ module.Record1_CloudFront ]
 }
+
+# Aレコード api.nktj2025.xyz
+/*
+module "Record2_A" {
+    source                      = "../../modules/route53/recordApiGateway"
+    route53_zone_id             = module.nktj2025xyz.zone_id
+    name                        = "api.nktj2025.xyz"
+}
+
+output "API_custom_domain" {
+    value = module.Record2_A.custom_domain 
+}
+*/

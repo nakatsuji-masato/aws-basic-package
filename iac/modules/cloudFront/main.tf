@@ -140,7 +140,7 @@ resource "aws_cloudfront_distribution" "cdn" {
 # CloudFront OACからのアクセスを許可するバケットポリシー
 # cloudfront_distribution_arn が指定された場合にのみ適用
 resource "aws_s3_bucket_policy" "cloudfront_oac_policy" {
-  count = var.s3_bucket_id != null ? 1 : 0
+  count  = var.create_s3_policy ? 1 : 0
   bucket = var.s3_bucket_id
   policy = jsonencode({
     Version = "2012-10-17"

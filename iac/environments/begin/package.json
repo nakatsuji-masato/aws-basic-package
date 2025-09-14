@@ -1,0 +1,8 @@
+{
+    "scripts": {
+        "init": "terraform init",
+        "plan": "terraform plan",
+        "apply": "terraform apply -auto-approve",
+        "state": "terraform state"
+    }
+}

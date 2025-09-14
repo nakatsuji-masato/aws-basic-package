@@ -3,7 +3,7 @@
 Infrastracture As Code (IaC)用のディレクトリ  
 Terraformを使ってAWSのインフラ部分を管理する
 
-## 使い方
+## Terraformのインストール・準備
 
 まず環境準備としてTerraformがインストールされていなければそれをインストール  
 [TerraformはこちらからDL](https://developer.hashicorp.com/terraform/install)
@@ -29,6 +29,7 @@ Terraformでインフラを管理したら、AWSコンソール画面からの�
 iac
  |---- environments
  |   |---- default          各ワークスペース共通の実施コード領域
+ |   |---- begin            beginワークスペース領域
  |   |---- dev              devワークスペース領域
  |
  |---- modules              各サービスごとの共通モジュール用
@@ -44,6 +45,27 @@ iac
   今後blue green deploymentでワークスペースを確保したい場合はここに追加
 
 ## 主なコマンド一覧
+
+### 新しいAWSアカウントへの反映準備
+
+新規のAWSアカウント(プロファイル)にデプロイをする場合は、  
+まず最初にbeginワークスペースからデプロイを実行する
+
+```bash
+$ npm run iac-begin init
+$ npm run iac-begin plan
+$ npm run iac-begin apply
+```
+
+これをしないと、tfstateの共有用S3バケットやRoute53ゾーンの設定が行われない  
+
+別のワークスペースに分離されているのは  
+- 前者はTerraform管理用のソース一式をS3バケットで共有することで他端末でもインフラ管理ができるようにするため  
+そもそも共有用S3バケットがないとdevワークスペースでのplay/apply自体ができない
+- 後者はゾーン設定後にAWS外のドメイン管理サービス(お名前.com)等でネームサーバーの変更設定が必要な為  
+ネームサーバーはapply実施完了後に表示される4つをそれぞれ設定する
+
+beginのapplyは基本1回のみでOK
 
 ### 初期化処理
 

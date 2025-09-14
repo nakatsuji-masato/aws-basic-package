@@ -46,6 +46,12 @@ variable "default_root_object" {
     default = "index.html"
 }
 
+variable "create_s3_policy" {
+  description = "S3バケットポリシーを作成するかどうか"
+  type        = bool
+  default     = false
+}
+
 variable "logging" {
   description = "ログ出力設定"
   type = object({

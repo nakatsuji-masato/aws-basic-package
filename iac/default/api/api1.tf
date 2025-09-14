@@ -13,6 +13,13 @@ module "API01" {
 
     # API概要
     description = "terraformでのAPIデプロイテスト"
+
+    # ドメイン有の場合の設定
+/*
+    domain     = "api.nktj2025.xyz"
+    stage      = "dev"
+    custom_domain = var.custom_domain
+    */
 }
 
 # エンドポイント設定 
@@ -23,6 +30,7 @@ module "API01_Test1" {
   api                   = module.API01
   root                  = "test1"
   lambda                = var.lambda.lambda_Test1
+  authorization         = "AWS_IAM"
 }
 
 # Test2
@@ -32,6 +40,7 @@ module "API01_Test2" {
   root                  = "test2"
   lambda                = var.lambda.lambda_Test2
   cors                  = true
+  authorization         = "AWS_IAM"
 }
 
 # APIデプロイメント

@@ -13,3 +13,12 @@ variable "validation_method" {
   type = string
   default = "DNS"
 }
+
+variable "stage" {
+  description = "APIステージ"
+  type = string
+}
+
+variable "api" {
+  description = "API"
+}

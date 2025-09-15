@@ -62,17 +62,30 @@ $ npm run iac-begin apply
 別のワークスペースに分離されているのは  
 - 前者はTerraform管理用のソース一式をS3バケットで共有することで他端末でもインフラ管理ができるようにするため  
 そもそも共有用S3バケットがないとdevワークスペースでのplay/apply自体ができない
-- 後者はゾーン設定後にAWS外のドメイン管理サービス(お名前.com)等でネームサーバーの変更設定が必要な為  
+- 後者はゾーン設定後にAWS外のドメイン管理サービス(お名前.com)等でネームサーバーの手動変更設定が必要な為  
 ネームサーバーはapply実施完了後に表示される4つをそれぞれ設定する
 
 beginのapplyは基本1回のみでOK
+
+### Lambda関数のビルド
+
+Lambda関数のコード(TypeScriptファイル)を更新した場合は下記を実行  
+ビルド完了後にデプロイを実施する
+
+```bash
+$ npm run lambda_build
+```
+
+* すべてのLambda関数に対してビルドが実施され、　　
+デプロイ時はすべてのLambda関数が更新されるので  
+他の作業者がLambda関数を変更している場合は注意
 
 ### 初期化処理
 
 初回またはtfファイルを変更した場合はこれを実施
 
 ```
-npm run <workspace_name> init
+npm run iac-dev init
 ```
 
 ### planの実行
@@ -80,30 +93,35 @@ npm run <workspace_name> init
 実行時はLambda関数のビルドも同時に実施される
 
 ```
-npm run <workspace_name> plan
+npm run iac-dev plan
 ```
 
 ### デプロイ実行
 
 ```
-npm run <workspace_name> apply
+npm run iac-dev apply
 ```
+
+- 事前にlambda_buildコマンドを通して、Lambda関数のアーカイブファイルが作成されていること  
+(lambda/archivesディレクトリにzipファイルが作成されている)
+- Lambda関数はTerraformのコードではなく関数のコード(TyepScript)を変更した場合は、  
+必ず都度lambda_buildコマンドの実施が必要
 
 ### state操作
 
 ```
-npm run <workspace_name> state
+npm run iac-dev state
 ```
 
 stateファイル内のリソース名の確認は下記
 
 ```
-npm run <workspace_name> state list
+npm run iac-dev state list
 ```
 
 指定リソースを削除する場合は下記
 
 ```
-npm run <workspace_name> state rm <resource_name>
+npm run iac-dev state rm <resource_name>
 ```
 

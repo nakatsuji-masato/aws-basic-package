@@ -1,5 +1,6 @@
 {
     "scripts": {
+        "lambda_build": "cd ./lambda && node build",
         "iac-begin": "cd iac/environments/begin && npm run",
         "iac-dev": "cd iac/environments/dev && npm run",
         "front_update": "aws s3 sync ./webcontents s3://nktj2025.xyz --profile nktj --delete"

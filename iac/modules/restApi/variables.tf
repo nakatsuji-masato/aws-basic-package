@@ -16,26 +16,3 @@ variable "description" {
     type = string
     default = ""
 }
-
-variable "domain" {
-  description = "ドメイン"
-  type = string
-  default = null
-}
-
-variable "acm_arn" {
-  description = "ACM ARN"
-  type = string
-  default = null
-}
-
-variable "stage" {
-  description = "ステージ"
-  type = string
-  default = null
-}
-
-variable "custom_domain" {
-  type    = any
-  default = null
-}

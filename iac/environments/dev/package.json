@@ -1,7 +1,7 @@
 {
     "scripts": {
         "init": "terraform init",
-        "plan": "cd ../../../lambda && node build && cd ../iac/environments/dev && terraform plan",
+        "plan": "terraform plan",
         "apply": "terraform apply -auto-approve",
         "delete": "terraform destroy -auto-approve",
         "state": "terraform state"

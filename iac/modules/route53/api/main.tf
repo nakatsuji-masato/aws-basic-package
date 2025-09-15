@@ -10,6 +10,8 @@ resource "aws_acm_certificate" "cert" {
   tags = {
     Name = "SSL certificate for ${var.name}"
   }
+
+  depends_on = [ var.api ]
 }
 
 # DNS検証レコードの作成
@@ -30,9 +32,10 @@ resource "aws_route53_record" "cert_validation" {
 }
 
 # DNS検証の完了を待つ
-resource "aws_acm_certificate_validation" "cert_validation" {
+resource "aws_acm_certificate_validation" "cert_validation_await" {
     certificate_arn         = aws_acm_certificate.cert.arn
     validation_record_fqdns = [for record in aws_route53_record.cert_validation : record.fqdn]
+    depends_on = [ aws_route53_record.cert_validation ]
 }
 
 # API Gateway にカスタムドメインを設定
@@ -42,6 +45,7 @@ resource "aws_api_gateway_domain_name" "api_domain" {
     endpoint_configuration {
         types = [ "REGIONAL" ]
     }
+    depends_on = [ aws_acm_certificate_validation.cert_validation_await ]
 }
 
 # レコード設定
@@ -56,8 +60,17 @@ resource "aws_route53_record" "api_record" {
         zone_id                = aws_api_gateway_domain_name.api_domain.regional_zone_id
         evaluate_target_health = false
     }
+
+    depends_on = [ aws_api_gateway_domain_name.api_domain ]
 }
 
-output "custom_domain" {
-    value = aws_api_gateway_domain_name.api_domain
+# (ドメインがある場合) API Gatewayとカスタムドメインを結び付け
+resource "aws_api_gateway_base_path_mapping" "mapping" {
+  api_id      = var.api.id
+  stage_name  = var.stage
+  domain_name = aws_api_gateway_domain_name.api_domain.domain_name
+  depends_on = [ 
+    var.api, 
+    aws_api_gateway_domain_name.api_domain 
+  ]
 }

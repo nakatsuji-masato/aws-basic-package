@@ -11,6 +11,7 @@ resource "aws_api_gateway_method" "method" {
   resource_id   = aws_api_gateway_resource.resources.id
   http_method   = var.method
   authorization = var.authorization != null ? var.authorization : "NONE"
+  authorizer_id = var.authorizer_id 
 }
 
 # (CORS用) OPTIONSメソッドの定義

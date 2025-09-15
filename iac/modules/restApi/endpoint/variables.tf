@@ -32,6 +32,12 @@ variable "authorization" {
     default = "NONE"
 }
 
+variable "authorizer_id" {
+    description = "Authorizer ID"
+    type = string
+    default = null
+}
+
 variable "cors" {
     description = "CORS設定"
     type = bool

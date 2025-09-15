@@ -2,9 +2,7 @@
 resource "aws_api_gateway_deployment" "api_deployment" {
   rest_api_id = var.api.id 
   triggers = {
-    redeploy = sha1(jsonencode([
-      var.lambda
-    ]))
+    redeploy = timestamp()
   }
 }
 

@@ -7,6 +7,14 @@ module "API01" {
     description = "terraformでのAPIデプロイテスト"
 }
 
+# オーソライザー
+module "API01_Authorizer" {
+    source = "../modules/restApi/authorizer/cognito"
+    name = "api01_authorizer"
+    api_id = module.API01.id
+    cognito = module.Auth01
+}
+
 # エンドポイント設定 
 
 # Test1
@@ -15,7 +23,8 @@ module "API01_Test1" {
   api                   = module.API01
   root                  = "test1"
   lambda                = module.Lambda.Test1
-#  authorization         = "AWS_IAM"
+  authorization         = "COGNITO_USER_POOLS"
+  authorizer_id         = module.API01_Authorizer.id
 }
 
 # Test2
@@ -25,7 +34,8 @@ module "API01_Test2" {
   root                  = "test2"
   lambda                = module.Lambda.Test2
   cors                  = true
-#  authorization         = "AWS_IAM"
+  authorization         = "COGNITO_USER_POOLS"
+  authorizer_id         = module.API01_Authorizer.id
 }
 
 # Test3
@@ -35,6 +45,8 @@ module "API01_Test3" {
   root                  = "t3"
   method                = "POST"
   lambda                = module.Lambda.Test3
+  authorization         = "COGNITO_USER_POOLS"
+  authorizer_id         = module.API01_Authorizer.id
 }
 
 # APIデプロイメント

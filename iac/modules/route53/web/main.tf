@@ -67,6 +67,7 @@ resource "aws_acm_certificate_validation" "cert_validation_await" {
 # CloudFrontディストリビュージョン作成
 module "CloudFront" {
     source            = "../../cloudFront"
+    enable            = var.enable
     domain            = var.domain_name
     acm_arn           = aws_acm_certificate.cert.arn
     domain_name       = "${module.S3_Web.bucket_id}.s3.${data.aws_region.current.region}.amazonaws.com"

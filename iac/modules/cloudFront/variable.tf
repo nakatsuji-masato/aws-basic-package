@@ -3,6 +3,12 @@ variable "domain" {
   type = string
 }
 
+variable "enable" {
+  description = "有効/無効"
+  type = bool
+  default = true
+}
+
 variable "acm_arn" {
   description = "ACM ARN"
   type = string

@@ -20,4 +20,5 @@ module "Route53_Record_Web" {
     route53_zone_id     = data.aws_route53_zone.zone.zone_id
     domain_name         = "nktj2025.xyz"
     profile             = local.profile
+    enable              = false # 一時的に無効
 }

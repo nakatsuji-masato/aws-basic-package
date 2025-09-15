@@ -13,6 +13,12 @@ variable "profile" {
   type = string
 }
 
+variable "enable" {
+  description = "有効/無効"
+  type = bool
+  default = true
+}
+
 variable "validation_method" {
   description = "検証方法 (DNS, EMAIL)"
   type = string

@@ -67,7 +67,7 @@ resource "aws_s3_bucket_policy" "cloudfront_logs_policy" {
 
 resource "aws_cloudfront_distribution" "cdn" {
 
-    enabled = true
+    enabled = var.enable
 
     # デフォルトのページ
     default_root_object = var.default_root_object

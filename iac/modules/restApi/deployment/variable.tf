@@ -17,3 +17,7 @@ variable "description" {
     type = string
     default = null
 }
+
+variable "lambda"{
+    description = "Lambda関数(デプロイメント可否判断)"
+}

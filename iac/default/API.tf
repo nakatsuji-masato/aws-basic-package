@@ -42,6 +42,11 @@ module "API01_Deployment" {
     source = "../modules/restApi/deployment"
     api = module.API01
     stage = "dev"
+    lambda = [
+        module.API01_Test1,
+        module.API01_Test2,
+        module.API01_Test3,
+    ]
     depends_on = [
         module.API01_Test1.integration,
         module.API01_Test2.integration,

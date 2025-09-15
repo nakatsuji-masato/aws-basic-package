@@ -1,27 +1,6 @@
 # ----------------------------------------------------------------
-# Route53 Record (Web)
+# Route53 Record (Static Web Severt)
 # ----------------------------------------------------------------
-
-variable "route53_zone_id" {
-  description = "Route53 Zone ID"
-  type = string
-}
-
-variable "name" {
-  description = "レコード名"
-  type = string
-}
-
-variable "profile" {
-  type = string
-  default = null
-}
-
-variable "validation_method" {
-  description = "検証方法 (DNS, EMAIL)"
-  type = string
-  default = "DNS"
-}
 
 # 一部のリソースを米国北部にして実施するためのエイリアス
 provider "aws" {
@@ -30,10 +9,20 @@ provider "aws" {
   region = "us-east-1"
 }
 
-# (var.sslがtrueの場合) SSL証明書をACMで作成（DNS検証）
+data "aws_region" "current" {}
+
+# 専用S3バケットの設定
+module "S3_Web" {
+    source      = "../../s3"
+    bucket_name = var.domain_name
+    region      = data.aws_region.current.region
+    public      = true
+}
+
+# SSL証明書をACMで作成（DNS検証）
 resource "aws_acm_certificate" "cert" {
   provider                  = aws.usa
-  domain_name               = var.name
+  domain_name               = var.domain_name
   validation_method         = var.validation_method
 
   lifecycle {
@@ -41,11 +30,13 @@ resource "aws_acm_certificate" "cert" {
   }
 
   tags = {
-    Name = "SSL certificate for ${var.name}"
+    Name = "SSL certificate for ${var.domain_name}"
   }
+
+  depends_on = [ module.S3_Web ]
 }
 
-# (var.sslがtrueの場合) DNS検証レコードの作成
+# DNS検証レコードの作成
 resource "aws_route53_record" "cert_validation" {
   for_each = {
     for dvo in aws_acm_certificate.cert.domain_validation_options : dvo.domain_name => {
@@ -61,14 +52,46 @@ resource "aws_route53_record" "cert_validation" {
   type    = each.value.type
   ttl     = 60
   records = [ each.value.record ]
+
+  depends_on = [ aws_acm_certificate.cert ]
 }
 
 # (var.sslがtrueの場合) DNS検証の完了を待つ
-resource "aws_acm_certificate_validation" "cert_validation" {
+resource "aws_acm_certificate_validation" "cert_validation_await" {
     provider                = aws.usa
     certificate_arn         = aws_acm_certificate.cert.arn
     validation_record_fqdns = [for record in aws_route53_record.cert_validation : record.fqdn]
+    depends_on = [ aws_route53_record.cert_validation ]
 }
 
-# 上記リソースが永久に回っている場合は下記を確認
-# ドメイン取得したサービス(お名前.com等)でネームサーバー設定がAWSのになっていないor違うのになっている場合は設定しなおす
+# CloudFrontディストリビュージョン作成
+module "CloudFront" {
+    source            = "../../cloudFront"
+    domain            = var.domain_name
+    acm_arn           = aws_acm_certificate.cert.arn
+    domain_name       = "${module.S3_Web.bucket_id}.s3.${data.aws_region.current.region}.amazonaws.com"
+    origin_id         = var.domain_name
+    s3_bucket_id      = module.S3_Web.bucket_id
+    s3_bucket_arn     = module.S3_Web.arn
+    create_s3_policy  = true
+    # ログ出力
+    logging = {
+      include_cookies = true
+      prefix = "logs/"
+    }
+    depends_on    = [ aws_acm_certificate_validation.cert_validation_await ]
+}
+
+# Aレコードの設定
+module "A_Record" {
+    source                      = "../record"
+    route53_zone_id             = var.route53_zone_id
+    name                        = var.domain_name
+    ttl                         = var.ttl
+    alias = {
+        name                    = module.CloudFront.domain_name
+        zone_id                 = module.CloudFront.zone_id
+        evaluate_target_health  = true
+    }
+    depends_on = [ module.CloudFront ]
+}

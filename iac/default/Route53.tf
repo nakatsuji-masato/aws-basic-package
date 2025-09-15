@@ -13,3 +13,11 @@ module "Route53_Record_API" {
     stage               = "dev"
     api                 = module.API01
 }
+
+# Aレコード nktj2025.xyz
+module "Route53_Record_Web" {
+    source              = "../modules/route53/web"
+    route53_zone_id     = data.aws_route53_zone.zone.zone_id
+    domain_name         = "nktj2025.xyz"
+    profile             = local.profile
+}

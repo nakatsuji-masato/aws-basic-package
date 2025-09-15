@@ -4,7 +4,7 @@ data "aws_caller_identity" "current" {}
 
 # Origin Access Control
 resource "aws_cloudfront_origin_access_control" "oac" {
-    name                              = "${var.origin_id}-oac"
+    name                              = "${var.origin_id}-oac" # 環境名などを加えて一意にする
     description                       = "OAC for ${var.origin_id}"
     origin_access_control_origin_type = "s3"
     signing_behavior                  = "always"
@@ -59,6 +59,10 @@ resource "aws_s3_bucket_policy" "cloudfront_logs_policy" {
       }
     ]
   })
+
+  depends_on = [
+    aws_s3_bucket_ownership_controls.cloudfront_logs_ownership
+  ]
 }
 
 resource "aws_cloudfront_distribution" "cdn" {

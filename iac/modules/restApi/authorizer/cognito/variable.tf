@@ -1,4 +1,5 @@
 variable "name" {
+    description = "オーソライザー名"
     type = string
 }
 
@@ -8,7 +9,7 @@ variable "api_id" {
 }
 
 variable "cognito" {
-    description = "Cognito"
+    description = "認証用Cognito"
     type = object({
       user_pool_id = string
       user_pool_arn = string

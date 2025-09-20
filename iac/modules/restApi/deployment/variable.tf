@@ -18,6 +18,8 @@ variable "description" {
     default = null
 }
 
-variable "lambda"{
-    description = "Lambda関数(デプロイメント可否判断)"
+variable "trigger_redeploy"{
+    description = "トリガー条件"
+    type = string
+    default = null
 }

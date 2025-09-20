@@ -2,7 +2,7 @@
 resource "aws_api_gateway_deployment" "api_deployment" {
   rest_api_id = var.api.id 
   triggers = {
-    redeploy = timestamp()
+    redeploy = var.trigger_redeploy != null ? var.trigger_redeploy : timestamp()
   }
 }
 

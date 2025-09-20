@@ -1,16 +1,28 @@
 variable "vpc_name" {
-  description = "VPCプロジェクト名"
+  description = "VPC名"
   type        = string
 }
 
+variable "enable_dns_support" {
+  description = "DNS解決設定"
+  type = bool
+  default = true
+}
+
+variable "enable_dns_hostnames" {
+  description = "パブリックDNSDNSホスト名割り当て"
+  type = bool
+  default = true
+}
+
 variable "vpc_cidr" {
-  description = "VPC の CIDR ブロック"
+  description = "VPCのCIDRブロック"
   type        = string
   default     = "10.0.0.0/16"
 }
 
-variable "publics" {
-  description = "パブリック情報"
+variable "subnet_publics" {
+  description = "サブネット設定(public)"
   type = list(object({
     cidr    = string
     availability_zone = string
@@ -18,8 +30,8 @@ variable "publics" {
   default = []
 }
 
-variable "privates" {
-  description = "プライベート情報"
+variable "subnet_privates" {
+  description = "サブネット設定(private)"
   type = list(object({
     cidr    = string
     availability_zone = string
@@ -27,22 +39,8 @@ variable "privates" {
   default = []
 }
 
-/*
-variable "public_subnet_cidrs" {
-  description = "パブリックサブネットの CIDR ブロックのリスト"
-  type        = list(string)
-  default     = ["10.0.1.0/24" ]
+variable "natGateway" {
+  description = "NATゲートウェイ有効/無効"
+  type = bool
+  default = false
 }
-
-variable "private_subnet_cidrs" {
-  description = "プライベートサブネットの CIDR ブロックのリスト"
-  type        = list(string)
-  default     = ["10.0.101.0/24" ]
-}
-
-variable "availability_zones" {
-  description = "List of availability zones to use."
-  type        = list(string)
-  default     = ["ap-northeast-1a", "ap-northeast-1c"]
-}
-*/

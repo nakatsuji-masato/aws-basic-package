@@ -37,22 +37,3 @@ resource "aws_s3_bucket_public_access_block" "s3_public_access_block" {
   ignore_public_acls      = var.public ? false : true
   restrict_public_buckets = var.public ? false : true
 }
-
-# publicがtrueの場合、バケットポリシー (公開用)を追加
-resource "aws_s3_bucket_policy" "s3_site_policy" {
-    count = var.public ? 1 : 0
-    bucket = aws_s3_bucket.s3bucket.id
-    # パブリックアクセスブロックの設定が完了してからポリシーを適用する
-    depends_on = [aws_s3_bucket_public_access_block.s3_public_access_block]
-    policy = jsonencode({
-        Version = "2012-10-17"
-        Statement = [
-            {
-                Effect    = "Allow"
-                Principal = "*"
-                Action    = "s3:GetObject"
-                Resource  = "${aws_s3_bucket.s3bucket.arn}/*"
-            },
-        ]
-    })
-}

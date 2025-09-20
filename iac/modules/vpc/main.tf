@@ -1,21 +1,17 @@
-# -----------------------------------------------------------------------------
-# VPC
-# -----------------------------------------------------------------------------
+# VPC設定
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
-  enable_dns_support   = true
-  enable_dns_hostnames = true
+  enable_dns_support   = var.enable_dns_support
+  enable_dns_hostnames = var.enable_dns_hostnames
 
   tags = {
-    Name = "${var.vpc_name}-vpc"
+    Name = var.vpc_name
   }
 }
 
-# -----------------------------------------------------------------------------
-# Subnets
-# -----------------------------------------------------------------------------
+# VPCサブネット設定(public)
 resource "aws_subnet" "public" {
-  for_each                = { for index, f in var.publics : index => f }
+  for_each                = { for index, f in var.subnet_publics : index => f }
   vpc_id                  = aws_vpc.main.id
   cidr_block              = each.value.cidr
   availability_zone       = each.value.availability_zone
@@ -26,8 +22,9 @@ resource "aws_subnet" "public" {
   }
 }
 
+# VPCサブネット設定(private)
 resource "aws_subnet" "private" {
-  for_each          = { for index, f in var.privates : index => f }
+  for_each          = { for index, f in var.subnet_privates : index => f }
   vpc_id            = aws_vpc.main.id
   cidr_block        = each.value.cidr
   availability_zone = each.value.availability_zone
@@ -37,9 +34,7 @@ resource "aws_subnet" "private" {
   }
 }
 
-# -----------------------------------------------------------------------------
-# Internet Gateway
-# -----------------------------------------------------------------------------
+# インターネットゲートウェイ設定
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 
@@ -48,37 +43,7 @@ resource "aws_internet_gateway" "main" {
   }
 }
 
-# -----------------------------------------------------------------------------
-# NAT Gateway
-# -----------------------------------------------------------------------------
-resource "aws_eip" "nat" {
-  # NAT GatewayはAZごとに1つ作成するのが一般的です。
-  # この例では、最初のパブリックサブネットに1つ作成します。
-  count = 1
-  domain   = "vpc"
-
-  tags = {
-    Name = "${var.vpc_name}-nat-eip-${count.index + 1}"
-  }
-}
-
-resource "aws_nat_gateway" "main" {
-  count         = 1
-  allocation_id = aws_eip.nat[count.index].id
-  subnet_id     = aws_subnet.public[count.index].id
-
-  tags = {
-    Name = "${var.vpc_name}-nat-gw-${count.index + 1}"
-  }
-
-  # EIPが作成されるのを待ちます
-  depends_on = [aws_internet_gateway.main]
-}
-
-# -----------------------------------------------------------------------------
-# Route Tables
-# -----------------------------------------------------------------------------
-# Public Route Table (Internet Gatewayへのルート)
+# ルートテーブル設定(public)
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
 
@@ -88,36 +53,56 @@ resource "aws_route_table" "public" {
   }
 
   tags = {
-    Name = "${var.vpc_name}-public-rt"
+    Name = "${var.vpc_name}-public-route-table"
   }
 }
 
-# Private Route Table (NAT Gatewayへのルート)
+# ルートテーブル設定(private)
 resource "aws_route_table" "private" {
-  count  = 1
   vpc_id = aws_vpc.main.id
 
   route {
     cidr_block     = "0.0.0.0/0"
-    nat_gateway_id = aws_nat_gateway.main[count.index].id
+    gateway_id = aws_internet_gateway.main.id
   }
 
   tags = {
-    Name = "${var.vpc_name}-private-rt-${count.index + 1}"
+    Name = "${var.vpc_name}-private-route-table"
   }
 }
 
-# -----------------------------------------------------------------------------
-# Route Table Associations
-# -----------------------------------------------------------------------------
+# ルートテーブルにサブネットを割り当て(public)
 resource "aws_route_table_association" "public" {
   count          = length(aws_subnet.public)
   subnet_id      = aws_subnet.public[count.index].id
   route_table_id = aws_route_table.public.id
 }
 
+# ルートテーブルにサブネットを割り当て(private)
 resource "aws_route_table_association" "private" {
   count          = length(aws_subnet.private)
   subnet_id      = aws_subnet.private[count.index].id
-  route_table_id = aws_route_table.private[0].id # この例では1つのNAT/RTを共有
+  route_table_id = aws_route_table.private.id
+}
+
+# NATゲートウェイ設定 (任意)
+resource "aws_eip" "nat" {
+  count    = var.natGateway ? 1 : 0
+  domain   = "vpc"
+  tags = {
+    Name = "${var.vpc_name}-nat-eip-${count.index + 1}"
+  }
+}
+
+resource "aws_nat_gateway" "main" {
+  count         = var.natGateway ? 1 : 0
+  allocation_id = aws_eip.nat[count.index].id
+  subnet_id     = aws_subnet.public[count.index].id
+
+  tags = {
+    Name = "${var.vpc_name}-nat-gw-${count.index + 1}"
+  }
+
+  # EIPが作成されるのを待ちます
+  depends_on = [aws_internet_gateway.main]
 }

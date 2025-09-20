@@ -1,22 +1,20 @@
 # ==========================================================
 # (VPC) vpc_01
 # ==========================================================
-
 /*
 module "VPC01" {
-    source  ="../../modules/vpc"
+    source  ="../modules/vpc"
     vpc_name = "vpc_01"
-    publics = [
+    subnet_publics = [
         {
             cidr = "10.0.1.0/24"
             availability_zone = "ap-northeast-1a"
         }
     ]
-    privates = [
+    subnet_privates = [
         {
             cidr = "10.0.101.0/24"
             availability_zone = "ap-northeast-1a"
         }
     ]
-}
-*/
+}*/

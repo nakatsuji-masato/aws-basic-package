@@ -22,13 +22,20 @@ module "Route53_Record_Web" {
     profile             = local.profile
     enable              = false # 一時的に無効
 }
-
 /*
+
 module "WebACL" {
-    source = "../modules/waf/geo_match"
+    source = "../modules/waf"
     name = "web_geo_block"
-    priority = 1
-    default_action = "block"
-    country_codes = [ "CN" ]
+    rule = [
+        {
+            name = "rule1"
+            priority = 1
+            action = "block"
+            geo_match_statement = {
+                country_codes = [ "CN" ]
+            }
+        }
+    ]
 }
 */

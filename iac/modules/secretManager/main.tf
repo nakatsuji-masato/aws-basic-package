@@ -19,6 +19,3 @@ resource "aws_secretsmanager_secret_version" "secret_manager_values" {
     }
 }
 
-output "values" {
-    value = var.values
-}

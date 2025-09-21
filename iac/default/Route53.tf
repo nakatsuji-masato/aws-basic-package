@@ -22,11 +22,12 @@ module "Route53_Record_Web" {
     profile             = local.profile
     enable              = false # 一時的に無効
 }
-/*
 
+/*
+# WAF設定
 module "WebACL" {
     source = "../modules/waf"
-    name = "web_geo_block"
+    name = "web_waf"
     rule = [
         {
             name = "rule1"

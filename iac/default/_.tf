@@ -16,15 +16,3 @@ provider "aws" {
   profile   = local.profile
   region    = local.region
 }
-
-/*
-module "VPC" {
-  source = "./vpc"
-}
-# DynamoDB
-module "DynamoDB" {
-  source      = "./dynamodb"
-  environment = var.environment
-  prefix      = local.prefix
-}
-*/

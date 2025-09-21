@@ -25,6 +25,11 @@ locals {
         Test3 ={
             name = "test3"
             description = "2025.08.06 test3 description (CORS TEST)"
+            /*
+            # VPC設定
+            vpc_subnet_ids          = [ module.VPC01.private_subnet[0].id ]
+            vpc_security_group_ids  = [ module.VPC01.vpc.default_security_group_id ]
+            */
         }
     }
 }
@@ -39,4 +44,6 @@ module "Lambda" {
     description             = lookup(each.value, "description", null)
     memorySize              = lookup(each.value, "memorySize", null)
     policyStatements        = lookup(each.value, "policyStatements", null)
+    vpc_security_group_ids  = lookup(each.value, "vpc_security_group_ids", null)
+    vpc_subnet_ids          = lookup(each.value, "vpc_subnet_ids", null)
 }

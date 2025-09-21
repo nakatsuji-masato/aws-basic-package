@@ -48,6 +48,13 @@ resource "aws_iam_role_policy_attachment" "lambda_basic_execution" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
+# VPC接続用のポリシーをアタッチ (VPC設定がある場合のみ)
+resource "aws_iam_role_policy_attachment" "lambda_vpc_execution" {
+  count      = var.vpc_subnet_ids != null ? 1 : 0
+  role       = aws_iam_role.lambda_role.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+}
+
 # Lambda関数
 resource "aws_lambda_function" "lambda" {
   function_name = local.name
@@ -59,6 +66,15 @@ resource "aws_lambda_function" "lambda" {
   filename      = local.filePath
   timeout       = var.timeout
   source_code_hash = filebase64sha256(local.filePath)
+
+  # VPC設定
+  dynamic vpc_config {
+    for_each = var.vpc_subnet_ids != null ? [1] : []
+    content {
+      subnet_ids         = var.vpc_subnet_ids
+      security_group_ids = var.vpc_security_group_ids
+    }
+  }
 
   environment {
     variables = var.environment_variables

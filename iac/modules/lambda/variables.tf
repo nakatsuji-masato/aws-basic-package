@@ -63,3 +63,15 @@ variable "environment_variables" {
   type    = map(string)
   default = {}
 }
+
+variable "vpc_subnet_ids" {
+  description = "VPCサブネットIDリスト"
+  type = list(string)
+  default = null
+}
+
+variable "vpc_security_group_ids" {
+  description = "VPCセキュリティグループIDリスト"
+  type = list(string)
+  default = null
+}

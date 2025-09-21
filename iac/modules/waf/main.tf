@@ -134,7 +134,13 @@ resource "aws_wafv2_web_acl" "webacl" {
                     }
                 }
 
-
+                # 他下記statementは未対応なので必要があれば随時入れる
+                # - regex_match_statement (正規表現で一致)
+                # - regex_pattern_set_reference_statement (事前定義したRegex Pattern Setを参照)
+                # - size_constraint_statement (リクエストボディやヘッダサイズで判定)
+                # - rate_based_statement (一定時間あたりのリクエスト数で制御)
+                # - label_match_statement (他ルールが付与したラベルで判定)
+                # - not_statement / and_statement / or_statement (論理演算子で複数条件を組み合わせ)
             }
         }
     }

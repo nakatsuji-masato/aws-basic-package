@@ -2,7 +2,6 @@
 # AmazonSNS
 # ==========================================================
 
-/*
 module "SNS01" {
     source = "../modules/sns"
     name = "sns_test01"
@@ -13,4 +12,3 @@ module "SNS01" {
         }
     ]
 }
-*/

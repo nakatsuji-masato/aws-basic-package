@@ -59,9 +59,9 @@ module "API01_Deployment" {
     api = module.API01
     stage = "dev"
     trigger_redeploy = sha256(jsonencode([
-        module.API01_Test1,
-        module.API01_Test2,
-        module.API01_Test3,
+        module.Lambda.Test1,
+        module.Lambda.Test2,
+        module.Lambda.Test3,
     ]))
     depends_on = [
         module.API01_Test1.integration,

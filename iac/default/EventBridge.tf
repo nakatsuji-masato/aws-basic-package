@@ -1,7 +1,16 @@
+# ==========================================================
+# EventBridge
+# ==========================================================
+
 module "Event01" {
     source = "../modules/eventBridge"
     name = "cron_test"
-    lambda_arn = module.Lambda.Test1.arn
-    lambda_function_name = module.Lambda.Test1.name
-    schedule_expression = "cron(0 1 * * ? *)"
+    schedule_expression = "cron(0 9 * * ? *)" # JST 18:00 = UTC 09:00
+    target = "sns"
+    target_arn = module.SNS01.sns.arn
+    sns_message = "メッセージを定期的に通知しました"
+
+    state = "DISABLED"
+
+    depends_on = [ module.SNS01 ]
 }

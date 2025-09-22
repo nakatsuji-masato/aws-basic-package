@@ -5,7 +5,7 @@ export const handle = async () => {
     return {
         statusCode: 200,
         body: JSON.stringify({
-            status: "test1 ok",
+            status: "test1 ok!?",
             option,
         }),
     };

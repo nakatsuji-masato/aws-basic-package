@@ -65,6 +65,16 @@ resource "aws_s3_bucket_policy" "cloudfront_logs_policy" {
   ]
 }
 
+# リクエスト時function設定
+resource "aws_cloudfront_function" "functions" {
+  count   = length(var.functions)
+  name    = var.functions[count.index].name
+  runtime = "cloudfront-js-1.0"
+  comment = var.functions[count.index].comment != null ? var.functions[count.index].comment : null
+  publish = true
+  code = var.functions[count.index].code
+}
+
 resource "aws_cloudfront_distribution" "cdn" {
 
     enabled = var.enable
@@ -75,6 +85,17 @@ resource "aws_cloudfront_distribution" "cdn" {
     # デフォルトのキャッシュ動作定義
     default_cache_behavior {
         target_origin_id       = var.origin_id
+
+        # functions設定 (リクエスト時)
+        dynamic function_association {
+          for_each = { for idx, func in var.functions : idx => func }
+          iterator = func
+          content {
+            event_type   = func.value.event_type
+            function_arn = aws_cloudfront_function.functions[func.key].arn
+          }
+        }
+
         viewer_protocol_policy = var.viewer_protocol_policy
         allowed_methods        = var.allowed_methods
         cached_methods         = var.cached_methods
@@ -129,9 +150,11 @@ resource "aws_cloudfront_distribution" "cdn" {
       }
     }
 
+    # 国別許可/拒否
     restrictions {
         geo_restriction {
-            restriction_type = "none"
+            restriction_type = var.geo_restriction.restriction_type
+            locations = var.geo_restriction.locations != null ? var.geo_restriction.locations : null
         }
     }
 

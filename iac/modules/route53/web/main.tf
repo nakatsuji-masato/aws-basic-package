@@ -75,6 +75,8 @@ module "CloudFront" {
     s3_bucket_id      = module.S3_Web.bucket_id
     s3_bucket_arn     = module.S3_Web.arn
     create_s3_policy  = true
+    functions         = var.functions
+    geo_restriction   = var.geo_restriction
     # ログ出力
     logging = {
       include_cookies = true

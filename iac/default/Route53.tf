@@ -23,6 +23,14 @@ module "Route53_Record_Web" {
     domain_name         = "nktj2025.xyz"
     profile             = local.profile
     enable              = false # 一時的に無効
+    functions = [ 
+        {
+            event_type = "viewer-request"
+            name = "nktj2025xyz_function_wordpress_block"
+            description = "WordPressに関連する不正アクセスをブロック"
+            code = file("${path.module}/functions/wordpress_blocker.js")
+        }
+    ]
 }
 
 /*

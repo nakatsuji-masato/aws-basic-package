@@ -35,6 +35,15 @@ locals {
             vpc_security_group_ids  = [ module.VPC01.vpc.default_security_group_id ]
             */
         }
+        WebSocket_Connect = {
+            name = "WebSocket_Connect"
+        }
+        WebSocket_Disconnect = {
+            name = "WebSocket_Disconnect"
+        }
+        WebSocket_Default = {
+            name = "WebSocket_Default"
+        }
     }
 }
 

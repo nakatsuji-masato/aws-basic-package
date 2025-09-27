@@ -27,8 +27,8 @@ module "Route53_Record_Web" {
         {
             event_type = "viewer-request"
             name = "nktj2025xyz_function_wordpress_block"
-            description = "WordPressに関連する不正アクセスをブロック"
-            code = file("${path.module}/functions/wordpress_blocker.js")
+            description = "WordPressに関連する不正アクセスブロック+ベーシック認証機能追加"
+            code = file("${path.module}/functions/cloudfront_viewer_request.js")
         }
     ]
 }

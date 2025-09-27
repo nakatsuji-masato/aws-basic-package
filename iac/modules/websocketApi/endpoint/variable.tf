@@ -3,8 +3,8 @@ variable "api_id" {
     type = string
 }
 
-variable "lamnbda" {
-    description = "Lmanbda関数"
+variable "lambda" {
+    description = "lambda関数"
     type = any
 }
 

@@ -1,0 +1,112 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #404040;
+  color: white;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+header {
+  background: #227799;
+  color: white;
+  height:50px;
+  overflow:hidden;
+  z-index: 1;
+}
+
+header h1 {
+  padding:0;
+  margin:0;
+  font-size:24px;
+  font-weight:100;
+  line-height:50px;
+  padding-left:10px;
+  float:left;
+}
+header .auth {
+  float:right;  
+  padding-top:5px;
+  text-align:right;
+  font-size:14px;
+  padding-right:10px;
+}
+
+a {
+  color: lightcyan;
+}
+a:visited {
+  color: cyan;
+}
+
+input {
+  background: #303030;
+  color:white;
+  padding:0 10px;
+  border:solid 1px #808080;
+  outline:none;  
+  font-size:15px;
+  height:35px;
+}
+input:focus {
+  border:solid 1px cyan;
+}
+button {
+  border:solid 1px green;
+  background: green;
+  height:35px;
+  color: white;
+  border-radius: 3px;
+  cursor: pointer;
+  transition-duration: 200ms;
+  padding: 0 15px;
+  font-size:16px;
+}
+
+button:active {
+  background: white;
+  color: green;
+}
+
+.shortMessage {
+  position:fixed;
+  left:50%;
+  top: 30px;
+  width:80%;
+  background: red;
+  color: white;
+  padding:10px 15px;
+  border-radius:10px;
+  transform: translateX(-50%);
+}
+.shortMessage:before{
+  content: "[ERROR!]: ";
+  margin-right:10px;
+}
+
+
+.login_form {
+  display:grid;
+place-items: center;
+height:100vh;
+}
+.login_form .form {
+  background: #505050;
+  padding:20px;
+}
+.login_form p {  
+  margin:0;
+  margin-bottom:5px;
+}
+.login_form h2 {
+  font-weight:normal;
+  padding: 0;
+  text-align:center;
+}

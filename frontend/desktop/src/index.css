@@ -41,6 +41,7 @@ header .auth {
 
 a {
   color: lightcyan;
+  cursor: pointer;
 }
 a:visited {
   color: cyan;
@@ -75,22 +76,27 @@ button:active {
   color: green;
 }
 
-.shortMessage {
+.shortMessage,
+.alertMessage {
   position:fixed;
   left:50%;
   top: 30px;
   width:80%;
-  background: red;
+  background: green;
   color: white;
   padding:10px 15px;
   border-radius:10px;
   transform: translateX(-50%);
 }
-.shortMessage:before{
-  content: "[ERROR!]: ";
+.shortMessage a,
+.alertMessage a {
+  font-size:18px;
   margin-right:10px;
+  cursor:pointer;
 }
-
+.alertMessage {
+  background: darkred;
+}
 
 .login_form {
   display:grid;

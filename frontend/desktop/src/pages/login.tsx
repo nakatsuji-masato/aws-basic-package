@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Authority } from "../lib/Authority";
-import { Buffers } from "../lib/Buffers";
+import { Authority } from "../components/Authority";
+import { StaticData } from "../components/StaticData";
 import { useNavigate } from "react-router-dom";
-
+import { Routings } from "../components/Routings";
 
 export const Login = () => {
     const navigator = useNavigate();
@@ -15,23 +15,26 @@ export const Login = () => {
         const res = await Authority.login(username, password);
 
         if (!res) {
-            Buffers.ShowMessage("ログインに失敗しました");
+            StaticData.alert.set("ログインに失敗しました");
             return;
         }
+
+        StaticData.alert.set(false);
 
         if (!res.isSignedIn) {
             console.log(res);
             if (res.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED"){
                 // パスワード再設定が必要な場合
-                navigator("/passwordNewRequest");
+                navigator(Routings.PasswordNewRequest.path);
                 return;
             }
         }
 
-        Buffers.authCheck = await Authority.check();
-        navigator("/");
-    };
+        // ログインデータをStaticsに保存
+        StaticData.authData.set(await Authority.check());
 
+        navigator(Routings.home.path);
+    };
 
     return (
         <div className="login_form">

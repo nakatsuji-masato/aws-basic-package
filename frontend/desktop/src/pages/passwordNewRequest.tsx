@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Authority } from "../lib/Authority";
-import { Buffers } from "../lib/Buffers";
+import { Authority } from "../components/Authority";
+import { StaticData } from "../components/StaticData";
 import { useNavigate } from "react-router-dom";
+import { Routings } from "../components/Routings";
 
 export const PasswordNewRequest = () => {
     const navigator = useNavigate();
@@ -15,11 +16,13 @@ export const PasswordNewRequest = () => {
         const res = await Authority.newPassword(newPassword!);
 
         if (!res) {
-            Buffers.ShowMessage("パスワード再設定に失敗しました");
+            StaticData.alert.set("パスワード再設定に失敗しました");
             return;
         }
 
-        navigator("/");
+        StaticData.alert.set(false);
+
+        navigator(Routings.home.path);
     };
 
     return (

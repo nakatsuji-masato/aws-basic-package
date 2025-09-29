@@ -1,22 +1,16 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import { Authority } from "../lib/Authority";
+import { Authority } from "../components/Authority";
+import { Routings } from "../components/Routings";
 
 export const Page1 = () => {
     const navigator = useNavigate();
 
     useEffect(()=>{
         (async ()=>{
-
-            if (!await Authority.check()) {
-                navigator("/login");
-                return;
-            }
-
+            if (!await Authority.check()) return navigator(Routings.login.path);
         })();
-
-
     }, []);
 
     return (

@@ -1,6 +1,6 @@
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { Routings } from "./Routings";
-import { StaticData } from "./StaticData";
+import { IDialog, StaticData } from "./StaticData";
 import { useState } from "react";
 import { AuthUser } from "aws-amplify/auth";
 import { Message } from "./Message";
@@ -14,7 +14,8 @@ export const Basic = () => {
     StaticData.message.init(useState<string>());
     StaticData.alert.init(useState<string>());
     StaticData.authData.init(useState<false | AuthUser>(false));
-
+    StaticData.dialog.init(useState<undefined | Array<IDialog>>([]));
+    
     return (
         <>
             <div className="content">

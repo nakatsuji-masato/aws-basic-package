@@ -7,7 +7,7 @@ import { DialogComponent } from "./Dialog";
 import { StaticData } from "./StaticData";
 import { useState } from "react";
 import { AuthUser } from "aws-amplify/auth";
-
+import { LoadingComponent } from "./Loading";
 
 export const Basic = () => {
     
@@ -21,6 +21,7 @@ export const Basic = () => {
                     <ShortMessageComponent />
                     <AlertMessageComponent />
                     <DialogComponent />
+                    <LoadingComponent />
                     <Routes>
                         {Object.values(Routings).map((routing, index) => {
                             const element = <routing.element />

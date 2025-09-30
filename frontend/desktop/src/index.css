@@ -146,3 +146,42 @@ height:100vh;
 .dialog .window .foot a{
   margin-left:10px;
 }
+
+.loading {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.5);
+}
+.loading .window {
+  background: white;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  border-radius:10px;
+  padding: 15px 20px;
+}
+.loading .window .icon {
+  width:60px;
+  height: 60px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: solid 3px #515151;
+  border-left: solid 3px rgba(0,0,0,0);
+  animation: loading 800ms linear infinite;
+}
+.loading .window .text {
+  color: #515151;
+  margin-top: 10px;
+}
+@keyframes loading {
+  0% {
+    transform:rotate(0deg);
+  }
+  100% {
+    transform:rotate(360deg);  
+  }
+}

@@ -1,29 +1,26 @@
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { Routings } from "./Routings";
-import { IDialog, StaticData } from "./StaticData";
+import { ShortMessageComponent } from "./ShortMessage";
+import { Header } from "./header";
+import { AlertMessageComponent } from "./AlertMessage";
+import { DialogComponent } from "./Dialog";
+import { StaticData } from "./StaticData";
 import { useState } from "react";
 import { AuthUser } from "aws-amplify/auth";
-import { Message } from "./Message";
-import { Header } from "./header";
-import { Alert } from "./Alert";
-import { Dialog } from "./Dialog";
 
 
 export const Basic = () => {
     
-    StaticData.message.init(useState<string>());
-    StaticData.alert.init(useState<string>());
-    StaticData.authData.init(useState<false | AuthUser>(false));
-    StaticData.dialog.init(useState<undefined | Array<IDialog>>([]));
-    
+    StaticData.init("authData", useState<AuthUser>());
+
     return (
         <>
             <div className="content">
-                <HashRouter>                    
-                    <Message />
-                    <Alert />
+                <HashRouter>
                     <Header />
-                    <Dialog />
+                    <ShortMessageComponent />
+                    <AlertMessageComponent />
+                    <DialogComponent />
                     <Routes>
                         {Object.values(Routings).map((routing, index) => {
                             const element = <routing.element />

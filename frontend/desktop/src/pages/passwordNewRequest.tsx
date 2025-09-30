@@ -3,6 +3,7 @@ import { Authority } from "../components/Authority";
 import { StaticData } from "../components/StaticData";
 import { useNavigate } from "react-router-dom";
 import { Routings } from "../components/Routings";
+import { AlertMessage } from "../components/AlertMessage";
 
 export const PasswordNewRequest = () => {
     const navigator = useNavigate();
@@ -16,12 +17,12 @@ export const PasswordNewRequest = () => {
         const res = await Authority.newPassword(newPassword!);
 
         if (!res) {
-            StaticData.alert.set("パスワード再設定に失敗しました");
+            AlertMessage.open("パスワード再設定に失敗しました");
             return;
         }
 
-        StaticData.alert.set(false);
-
+        AlertMessage.close();
+        
         navigator(Routings.home.path);
     };
 

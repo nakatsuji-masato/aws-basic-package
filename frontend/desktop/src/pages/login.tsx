@@ -3,6 +3,7 @@ import { Authority } from "../components/Authority";
 import { StaticData } from "../components/StaticData";
 import { useNavigate } from "react-router-dom";
 import { Routings } from "../components/Routings";
+import { AlertMessage } from "../components/AlertMessage";
 
 export const Login = () => {
     const navigator = useNavigate();
@@ -15,11 +16,11 @@ export const Login = () => {
         const res = await Authority.login(username, password);
 
         if (!res) {
-            StaticData.alert.set("ログインに失敗しました");
+            AlertMessage.open("ログインに失敗しました");
             return;
         }
 
-        StaticData.alert.set(false);
+        AlertMessage.close();
 
         if (!res.isSignedIn) {
             console.log(res);
@@ -31,7 +32,7 @@ export const Login = () => {
         }
 
         // ログインデータをStaticsに保存
-        StaticData.authData.set(await Authority.check());
+        StaticData.set("authData", await Authority.check());
 
         navigator(Routings.home.path);
     };

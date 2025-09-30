@@ -3,33 +3,20 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { Authority } from "../components/Authority";
 import { Routings } from "../components/Routings";
-import { StaticData } from "../components/StaticData";
+import { Dialog } from "../components/Dialog";
+import { Test1Dialog } from "../dialogs/Test1Dialog";
 
 export const Home = () => {
     const navigator = useNavigate();
 
     useEffect(()=>{
         (async ()=>{
-
             if (!await Authority.check()) return navigator(Routings.login.path);
-
         })();
     }, [])
 
     const openDialog1 = () => {
-
-        StaticData.dialog.add({
-            title: "ダイアログタイトル",
-            message: "テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト",
-            ok : {
-                text: "OK",
-                onClick: (close)=> {
-                    console.log("Dialog OK Click!");
-                    close();
-                },
-            }
-        })
-
+        Dialog.open(Test1Dialog);
     };
 
     return (

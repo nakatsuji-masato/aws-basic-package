@@ -12,7 +12,7 @@ export const Header = () => {
         (async ()=>{
             const check = await Authority.check();
             console.log(check);
-            if (check) StaticData.authData.set(check);
+            if (check) StaticData.set("authData", check);
         })();
 
     }, []);
@@ -20,18 +20,18 @@ export const Header = () => {
     const onLogout = async () => {
         console.log("logout!");
         await Authority.logout();
-        StaticData.authData.set(false);
+        StaticData.remove("authData");
         navigator(Routings.login.path);
     };
 
     return (
         <>
-          {StaticData.authData.get() &&
+          {StaticData.get("authData") &&
             <header>
               <h1>ABP-FRONT</h1>
-              {StaticData.authData.get() &&
+              {StaticData.get("authData") &&
                 <div className="auth">
-                  <span>ログイン中: {StaticData.authData.get().signInDetails?.loginId}</span>
+                  <span>ログイン中: {StaticData.get("authData").signInDetails?.loginId}</span>
                   <br />
                   <a onClick={onLogout}>ログアウト</a>
                 </div>

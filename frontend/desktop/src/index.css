@@ -143,3 +143,6 @@ height:100vh;
   margin-top:10px;
   text-align:right;
 }
+.dialog .window .foot a{
+  margin-left:10px;
+}

@@ -13,7 +13,6 @@ export class Authority {
     }
 
     public static async check(){
-
         try {
             const res = await getCurrentUser();
             return res;

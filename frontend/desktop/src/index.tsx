@@ -3,6 +3,8 @@ import './index.css';
 import reportWebVitals from './reportWebVitals';
 import { Authority } from './components/Authority';
 import { Basic } from './components/Basic';
+import "./configs/App";
+
 Authority.init();
 
 const root = ReactDOM.createRoot(

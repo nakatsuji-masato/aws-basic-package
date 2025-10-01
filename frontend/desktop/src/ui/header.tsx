@@ -1,12 +1,15 @@
-import { useEffect } from "react";
-import { Authority } from "./Authority";
+import { useEffect, useState } from "react";
+import { Authority } from "../components/Authority";
 import { useNavigate } from "react-router-dom";
-import { StaticData } from "./StaticData";
-import { Routings } from "./Routings";
+import { StaticData } from "../components/StaticData";
+import { Routings } from "../configs/Routings";
+import { AuthUser } from "aws-amplify/auth";
 
 export const Header = () => {
     const navigator = useNavigate();
 
+    StaticData.init("authData", useState<AuthUser>());
+    
     useEffect(()=>{
 
         (async ()=>{

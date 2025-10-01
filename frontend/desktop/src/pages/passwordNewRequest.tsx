@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Authority } from "../components/Authority";
 import { StaticData } from "../components/StaticData";
 import { useNavigate } from "react-router-dom";
-import { Routings } from "../components/Routings";
+import { Routings } from "../configs/Routings";
 import { AlertMessage } from "../components/AlertMessage";
 
 export const PasswordNewRequest = () => {

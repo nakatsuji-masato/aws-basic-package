@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { Authority } from "../components/Authority";
-import { Routings } from "../components/Routings";
+import { Routings } from "../configs/Routings";
 import { Dialog } from "../components/Dialog";
 import { Test1Dialog } from "../dialogs/Test1Dialog";
 import { Loading } from "../components/Loading";

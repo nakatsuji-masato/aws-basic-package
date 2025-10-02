@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { AmplifyAuthority } from "../components/AmplifyAuthority";
-import { Config } from "../components/Config";
 import { Layout } from "../ui/Layout"
 import { AlertMessage } from "../components/AlertMessage";
 

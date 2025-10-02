@@ -2,10 +2,14 @@ import { App, RouteType } from "../components/App";
 import { Routings } from "./Routings";
 
 App({
+
+    /** RouteType */
     routeType: RouteType.Hash,
 
+    /** routings */
     routings: Routings,
 
+    /** Cognito Setting */
     cognito: {
         userPoolId: "ap-northeast-1_2RNg7fubr",
         userPoolClientId: "eb5h8s8no4ml41m5p52mtj6a5",
@@ -15,5 +19,4 @@ App({
             { domain: "https://api.nktj2025.xyz" }
         ],
     },
-
 });

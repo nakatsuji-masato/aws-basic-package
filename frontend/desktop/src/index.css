@@ -17,6 +17,16 @@ code {
     monospace;
 }
 
+.align-center {
+  text-align:center;
+}
+.align-left {
+  text-align:left;
+}
+.align-right {
+  text-align:right;
+}
+
 .loadicon {
   display:inline-block;
   width:20px;
@@ -30,7 +40,9 @@ code {
 }
 
 header {
-  background: #227799;
+  background: #414141;
+
+  border-bottom:solid 2px darkcyan;
   color: white;
   height:50px;
   overflow:hidden;
@@ -61,6 +73,7 @@ header .auth {
 }
 .contentfloat > * {
   display:table-cell;
+  vertical-align:top;
 }
 
 nav {

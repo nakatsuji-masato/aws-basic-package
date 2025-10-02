@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AmplifyAuthority } from "../components/AmplifyAuthority";
 import { StaticData } from "../components/StaticData";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Routings } from "../configs/Routings";
 import { AlertMessage } from "../components/AlertMessage";
 
@@ -59,8 +59,14 @@ export const Login = () => {
                 <input type="password" onChange={(e)=>{ setPassword(e.target.value); }} />
                 <br />
                 <br />
-                <button onClick={onSubmit}>Login</button>
-                {load && <span className="loadicon"></span>}
+                <div className="align-center">
+                    <button onClick={onSubmit}>Login</button>
+                    {load && <span className="loadicon"></span>}
+                </div>
+                <br />
+                <div className="align-center">
+                    <Link to={Routings.createUser.path}>新しいアカウントを作成</Link>
+                </div>
             </div>
         </div>
     );

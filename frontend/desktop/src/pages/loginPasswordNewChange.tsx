@@ -35,7 +35,5 @@ export const LoginPasswordNewChange = () => {
             <button onClick={onSubmit}>再設定する</button>
             </div>
         </div>
-
-    )
-
+    );
 };

@@ -1,13 +1,9 @@
 import { BrowserRouter, HashRouter, Route, Routes } from "react-router-dom";
 import { ShortMessageComponent } from "./ShortMessage";
-import { Header } from "../ui/header";
 import { AlertMessageComponent } from "./AlertMessage";
 import { DialogComponent } from "./Dialog";
-import { StaticData } from "./StaticData";
-import { useState } from "react";
-import { AuthUser } from "aws-amplify/auth";
 import { LoadingComponent } from "./Loading";
-import { AppConfig, IRouting, IRoutings, RouteType } from "./App";
+import { AppConfig, RouteType } from "./App";
 
 export const Basic = () => {
     

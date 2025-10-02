@@ -47,6 +47,8 @@ export interface IApp {
 
     routings: IRoutings,
 
+    notFoundPage?: () => JSX.Element,
+
     backgrounds?: Array< () => void >,
 
     binds?: Array<() => JSX.Element>,

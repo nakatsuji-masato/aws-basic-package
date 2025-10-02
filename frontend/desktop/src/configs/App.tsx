@@ -1,4 +1,5 @@
 import { App, RouteType } from "../components/App";
+import { NotFound } from "../pages/NotFound";
 import { Routings } from "./Routings";
 
 App({
@@ -8,6 +9,8 @@ App({
 
     /** routings */
     routings: Routings,
+
+    notFoundPage: NotFound,
 
     /** Cognito Setting */
     cognito: {

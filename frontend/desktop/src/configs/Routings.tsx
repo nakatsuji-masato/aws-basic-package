@@ -4,7 +4,7 @@ import { Home } from "../pages/home";
 import { Login } from "../pages/login";
 import { LoginPasswordNewChange } from "../pages/loginPasswordNewChange";
 import { S3View } from "../pages/s3";
-import { Ses } from "../pages/ses";
+import { SesSns } from "../pages/sesSns";
 
 export const Routings = {
 
@@ -44,8 +44,8 @@ export const Routings = {
     },
 
     /** SES送信 */
-    ses: {
-        path: "/ses",
-        element: Ses,
+    ses_sns: {
+        path: "/ses_sns",
+        element: SesSns,
     },
 };

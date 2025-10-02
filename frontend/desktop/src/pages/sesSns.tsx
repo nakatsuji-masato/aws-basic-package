@@ -1,6 +1,6 @@
 import { Layout } from "../ui/Layout";
 
-export const Ses = () => {
+export const SesSns = () => {
 
     return (
         <Layout>

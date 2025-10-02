@@ -37,6 +37,11 @@ export const Basic = () => {
                     const element = <routing.element />
                     return (<Route path={routing.path} element={element} key={index} />);
                 })}
+                {AppConfig.notFoundPage ?
+                <Route path="*" element={<AppConfig.notFoundPage />} />
+                :
+                <Route path="*" element={<div>404 NotFound</div>} />
+                }
             </Routes>
         );
     };

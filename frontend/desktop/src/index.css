@@ -1,3 +1,6 @@
+*{
+  box-sizing:border-box;
+}
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -12,6 +15,18 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+.loadicon {
+  display:inline-block;
+  width:20px;
+  height: 20px;
+  vertical-align:middle;
+  margin:0 10px;
+  border:dotted 3px white;
+  border-left:solid 3px rgba(0,0,0,0);
+  border-radius:50%;
+  animation: loading 1s linear infinite;
 }
 
 header {
@@ -38,6 +53,36 @@ header .auth {
   font-size:14px;
   padding-right:10px;
 }
+.contentfloat {
+  display:table;
+  left:0;
+  top:50px;
+  width: 100%;
+}
+.contentfloat > * {
+  display:table-cell;
+}
+
+nav {
+  overflow-y:scroll;
+  background: #4c4c4c;
+  width:200px;
+  height: calc(100vh - 50px);
+}
+nav::-webkit-scrollbar {
+  width:5px;
+  background:#393939;
+}
+nav::-webkit-scrollbar-thumb {
+  background:#686868;
+  width:5px;
+}
+nav p {
+  padding:0 10px;
+}
+main {
+  padding:20px;
+}
 
 a {
   color: lightcyan;
@@ -55,6 +100,14 @@ input {
   outline:none;  
   font-size:15px;
   height:35px;
+}
+textarea {
+  background: #303030;
+  color:white;
+  resize:none;
+  width:100%;
+  min-height: 35px;
+  padding:10px;
 }
 input:focus {
   border:solid 1px cyan;
@@ -104,8 +157,13 @@ place-items: center;
 height:100vh;
 }
 .login_form .form {
-  background: #505050;
-  padding:20px;
+  background: #515151;
+  border:solid 1px #c0c0c0;
+  border-radius:10px;
+  padding:25px;
+}
+.login_form h2 {
+  margin-top:0;
 }
 .login_form p {  
   margin:0;
@@ -124,6 +182,7 @@ height:100vh;
   top: 0;
   width: 100%;
   height: 100%;
+  z-index:2;
 }
 .dialog .window {
   background: #525252;
@@ -154,9 +213,10 @@ height:100vh;
   width:100%;
   height:100%;
   background: rgba(0,0,0,0.5);
+  z-index:3;
 }
 .loading .window {
-  background: white;
+  background: #525252;
   position: fixed;
   left: 50%;
   top: 50%;
@@ -169,12 +229,13 @@ height:100vh;
   height: 60px;
   margin: 0 auto;
   border-radius: 50%;
-  border: solid 3px #515151;
-  border-left: solid 3px rgba(0,0,0,0);
+  border: dotted 3px white;
+  border-right: dotted 3px rgba(0,0,0,0);
   animation: loading 800ms linear infinite;
 }
 .loading .window .text {
-  color: #515151;
+  color: #f6f6f6;
+  text-align:center;
   margin-top: 10px;
 }
 @keyframes loading {

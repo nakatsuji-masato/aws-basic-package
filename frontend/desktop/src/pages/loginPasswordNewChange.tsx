@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Authority } from "../components/Authority";
-import { StaticData } from "../components/StaticData";
+import { AmplifyAuthority } from "../components/AmplifyAuthority";
 import { useNavigate } from "react-router-dom";
 import { Routings } from "../configs/Routings";
 import { AlertMessage } from "../components/AlertMessage";
 
-export const PasswordNewRequest = () => {
+export const LoginPasswordNewChange = () => {
     const navigator = useNavigate();
 
     const [newPassword, setNewPassword] = useState<string>();
@@ -14,7 +13,7 @@ export const PasswordNewRequest = () => {
 
         console.log(newPassword);
 
-        const res = await Authority.newPassword(newPassword!);
+        const res = await AmplifyAuthority.newPassword(newPassword!);
 
         if (!res) {
             AlertMessage.open("パスワード再設定に失敗しました");

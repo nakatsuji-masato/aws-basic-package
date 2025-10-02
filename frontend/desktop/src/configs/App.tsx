@@ -1,5 +1,4 @@
 import { App, RouteType } from "../components/App";
-import { Header } from "../ui/header";
 import { Routings } from "./Routings";
 
 App({
@@ -7,7 +6,14 @@ App({
 
     routings: Routings,
 
-    binds: [
-        Header,
-    ],
+    cognito: {
+        userPoolId: "ap-northeast-1_2RNg7fubr",
+        userPoolClientId: "eb5h8s8no4ml41m5p52mtj6a5",
+        identityPoolId: "ap-northeast-1:4f61b092-e1f4-4938-90b8-755ad48f79bd",
+        mandatorySignIn: false, 
+        apis: [
+            { domain: "https://api.nktj2025.xyz" }
+        ],
+    },
+
 });

@@ -1,0 +1,95 @@
+import { Amplify } from "aws-amplify";
+import { getCurrentUser, signIn, signOut, confirmSignIn, fetchAuthSession } from "aws-amplify/auth";
+import { AppConfig } from "./App";
+
+export class AmplifyAuthority {
+
+    public static init() {
+
+        if (!AppConfig.cognito) {
+            console.error("[AppConfigError]","'App' does not have 'Cognito' configuration.");
+            return;
+        }
+
+        Amplify.configure({
+            Auth: {
+                Cognito: AppConfig.cognito!,
+            },
+        });
+    }
+
+    public static async check(){
+        try {
+            const res = await getCurrentUser();
+            return res;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    public static async login(username: string, password: string) {
+        try {
+            const res = await signIn({username, password});
+            return res;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    public static async newPassword(password: string) {
+        try {
+
+            const res = await confirmSignIn({
+                challengeResponse: password,
+                options: {
+                    ChallengeName: "NEW_PASSWORD_REQUIRED",
+                },
+            })
+
+            return res;
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    public static async logout() {
+
+        try {
+            await signOut();
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    public static async api(path: string, option?: RequestInit, useApiIndex?: number) {
+        try {
+            if(useApiIndex === undefined) useApiIndex = 0;
+            let apis = AppConfig.cognito?.apis![useApiIndex];
+
+            // 現在のセッションからアクセストークンを取得
+            const session = await fetchAuthSession();
+            const accessToken = session.tokens?.idToken?.toString();
+
+            if (!option) option = {};
+            if (!option.method) option.method = "GET";
+            if (!option.headers) option.headers = {};
+
+            // @ts-ignore
+            option.headers["Content-Type"] = "application/json";
+            // @ts-ignore
+            option.headers[apis.tokenIdentitySource ? apis?.tokenIdentitySource : "Authorization"] = "Bearer " + accessToken;
+
+            const res_ = await fetch(
+                apis!.domain + path,
+                option,
+            );
+
+            const res = await res_.json();
+
+            return res;
+        } catch (error) {
+            console.error(error);
+        }
+    }
+}

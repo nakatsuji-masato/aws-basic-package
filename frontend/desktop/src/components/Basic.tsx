@@ -7,7 +7,7 @@ import { StaticData } from "./StaticData";
 import { useState } from "react";
 import { AuthUser } from "aws-amplify/auth";
 import { LoadingComponent } from "./Loading";
-import { AppConfig, RouteType } from "./App";
+import { AppConfig, IRouting, IRoutings, RouteType } from "./App";
 
 export const Basic = () => {
     
@@ -17,13 +17,10 @@ export const Basic = () => {
         });
     }
 
-    const Component = () => {
+    const BindComponent = () => {
+
         return (
             <>
-                <ShortMessageComponent />
-                <AlertMessageComponent />
-                <DialogComponent />
-                <LoadingComponent />
                 {
                     AppConfig.binds &&
                     AppConfig.binds.map((bind, index) => {
@@ -32,12 +29,31 @@ export const Basic = () => {
                         );
                     })
                 }
-                <Routes>
-                    {Object.values(AppConfig.routings).map((routing, index) => {
-                        const element = <routing.element />
-                        return (<Route path={routing.path} element={element} key={index} />);
-                    })}
-                </Routes>
+            </>
+        );
+    };
+
+    const RouteComponent = () => {
+
+        return (
+            <Routes>
+                {Object.values(AppConfig.routings).map((routing, index) => {
+                    const element = <routing.element />
+                    return (<Route path={routing.path} element={element} key={index} />);
+                })}
+            </Routes>
+        );
+    };
+
+    const Component = () => {
+        return (
+            <>
+                <ShortMessageComponent />
+                <AlertMessageComponent />
+                <DialogComponent />
+                <LoadingComponent />
+                <BindComponent />
+                <RouteComponent />
             </>
         );
     };

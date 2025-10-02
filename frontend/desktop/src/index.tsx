@@ -1,11 +1,11 @@
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
-import { Authority } from './components/Authority';
+import { AmplifyAuthority } from './components/AmplifyAuthority';
 import { Basic } from './components/Basic';
 import "./configs/App";
 
-Authority.init();
+AmplifyAuthority.init();
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement

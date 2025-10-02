@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Authority } from "../components/Authority";
+import { useEffect, useState } from "react";
+import { AmplifyAuthority } from "../components/AmplifyAuthority";
 import { StaticData } from "../components/StaticData";
 import { useNavigate } from "react-router-dom";
 import { Routings } from "../configs/Routings";
@@ -8,31 +8,41 @@ import { AlertMessage } from "../components/AlertMessage";
 export const Login = () => {
     const navigator = useNavigate();
 
+    const [ load, setLoad ] = useState<boolean>(false);
     const [username, setUsername] = useState<string>("");
     const [password, setPassword] = useState<string>("");
 
+    useEffect(() => {
+        (async ()=>{
+            // すでにログイン済みの場合は前画面に戻る
+            const exists = await AmplifyAuthority.check();
+            if(exists) navigator(-1);
+        })();
+    }, [])
+
     const onSubmit = async () => {
 
-        const res = await Authority.login(username, password);
+        setLoad(true);
+
+        const res = await AmplifyAuthority.login(username, password);
 
         if (!res) {
             AlertMessage.open("ログインに失敗しました");
+            setLoad(false);
             return;
         }
-
+        
+        setLoad(false);        
         AlertMessage.close();
 
         if (!res.isSignedIn) {
             console.log(res);
             if (res.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED"){
                 // パスワード再設定が必要な場合
-                navigator(Routings.PasswordNewRequest.path);
+                navigator(Routings.loginPasswordNewChange.path);
                 return;
             }
         }
-
-        // ログインデータをStaticsに保存
-        StaticData.set("authData", await Authority.check());
 
         navigator(Routings.home.path);
     };
@@ -40,15 +50,17 @@ export const Login = () => {
     return (
         <div className="login_form">
             <div className="form">
-                <h2>Login</h2>
+                <h2>AWS Sample Login</h2>
                 <p>UserId</p>
                 <input type="text" onChange={(e)=>{ setUsername(e.target.value); }} />
+                <br />
                 <br />
                 <p>Password</p>
                 <input type="password" onChange={(e)=>{ setPassword(e.target.value); }} />
                 <br />
                 <br />
                 <button onClick={onSubmit}>Login</button>
+                {load && <span className="loadicon"></span>}
             </div>
         </div>
     );

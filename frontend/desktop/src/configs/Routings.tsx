@@ -1,24 +1,38 @@
-import { IRoutings } from "../components/App";
+import { ApiView } from "../pages/api";
 import { Home } from "../pages/home";
 import { Login } from "../pages/login";
-import { Page1 } from "../pages/page1";
-import { PasswordNewRequest } from "../pages/passwordNewRequest";
+import { LoginPasswordNewChange } from "../pages/loginPasswordNewChange";
+import { S3View } from "../pages/s3";
 
-export const Routings : IRoutings = {
+export const Routings = {
+
+    /** TOPページ */
     home: {
         path: "/",
         element: Home,
     },
-    page1: {
-        path: "/page1",
-        element: Page1,
-    },
+
+    /** ログイン画面 */
     login: {
         path: "/login",
         element: Login,
     },
-    PasswordNewRequest: {
-        path: "/passwordNewRequest",
-        element: PasswordNewRequest,
+
+    /** パスワード再設定 */
+    loginPasswordNewChange: {
+        path: "/loginPasswordNewChange",
+        element: LoginPasswordNewChange,
     },
+
+    /** API操作画面 */
+    api: {
+        path: "/api",
+        element: ApiView,
+    },
+
+    /** S3アップロード */
+    s3: {
+        path: "/s3",
+        element: S3View,
+    }
 };

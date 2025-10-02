@@ -1,18 +1,19 @@
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { Authority } from "../components/Authority";
+import { AmplifyAuthority } from "../components/AmplifyAuthority";
 import { Routings } from "../configs/Routings";
 import { Dialog } from "../components/Dialog";
 import { Test1Dialog } from "../dialogs/Test1Dialog";
 import { Loading } from "../components/Loading";
+import { Layout } from "../ui/Layout";
 
 export const Home = () => {
     const navigator = useNavigate();
     
     useEffect(()=>{
         (async ()=>{
-            if (!await Authority.check()) return navigator(Routings.login.path);
+            if (!await AmplifyAuthority.check()) return navigator(Routings.login.path);
         })();
     }, [])
 
@@ -39,11 +40,11 @@ export const Home = () => {
     }
 
     return (
-        <div>
-            <h1>ようこそ!</h1>
+        <Layout>
+            <div>Hallo!</div>
             <p><button onClick={openDialog1}>Dialog Open</button></p>
             <p><button onClick={openLoading}>Loading Open</button></p>
             <Link to="/page1">Page1へ</Link>
-        </div>
+        </Layout>
     );
 }

@@ -33,7 +33,7 @@ export const Login = () => {
         }
         
         setLoad(false);        
-        AlertMessage.close();
+        AlertMessage.allClose();
 
         if (!res.isSignedIn) {
             console.log(res);

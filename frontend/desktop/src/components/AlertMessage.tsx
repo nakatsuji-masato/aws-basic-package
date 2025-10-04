@@ -1,37 +1,18 @@
-import { useState } from "react";
-import { StaticData } from "./StaticData";
+import { IShortMessage, ShortMessage } from "./ShortMessage";
 
 export class AlertMessage {
-
-    public static _NAME : string = "def__alertmessage";
-
-    public static open(message: string) {
-        StaticData.set(this._NAME, message);
-    }
     
-    public static close() {
-        StaticData.remove(this._NAME);
+    public static open(message: string) : ShortMessage;
+
+    public static open(alertMessage: IShortMessage) : ShortMessage;
+
+    public static open(message: any) {
+        const alertMessage = typeof message === "string" ? { message } : message;
+        alertMessage.className = [ "alert" ];
+        return ShortMessage.open(alertMessage);
+    }
+
+    public static allClose() {
+        ShortMessage.allClose();
     }
 }
-
-export const AlertMessageComponent = () => {
-
-    StaticData.init(AlertMessage._NAME, useState<string>());
-
-    const close = () => {
-        StaticData.remove(AlertMessage._NAME);
-    };
-
-    return (
-        <>
-            {
-                StaticData.get(AlertMessage._NAME) &&
-                <div className="alertMessage">
-                    <a onClick={close}>×</a>
-                    [ERROR!]{StaticData.get(AlertMessage._NAME)}
-                </div>
-            }        
-        </>
-    );
-
-};

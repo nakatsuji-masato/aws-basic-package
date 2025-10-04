@@ -2,14 +2,37 @@ import { JSX, useState } from "react";
 import { StaticData } from "./StaticData";
 
 export interface IDialog {
-    title: string,
+
+    /** Dialog Title */
+    title?: string,
+
+    /** Dialog Message */
     message: string | JSX.Element,
-    buttons?: Array<IDialogButton>
+
+    /** Dialog ClassName */
+    className?: string,
+
+    /** Dialog Button Area ClassName */
+    buttonsClassName?: string,
+
+    /** Dialog Button Settings */
+    buttons?: Array<IDialogButton>,
 };
 
 export interface IDialogButton {
+
+    /** Button Text */
     text: string,
+
+    /** Button ClassName */
+    className?: string,
+
+    /** Button OnClick Event */
     onClick: (close: () => void ) => void,
+}
+
+export interface IDialogT extends IDialog {
+    context: Dialog,
 }
 
 export class Dialog {
@@ -21,39 +44,79 @@ export class Dialog {
      * @param {IDialog} dialog ダイアログ情報
      */
     public static open(dialog: IDialog) {
-        StaticData.add(this._NAME, dialog);
+        const id = (Math.random() * 10000).toString();
+        const context = new Dialog(id, dialog);
+        const dialogT = dialog as IDialogT;
+        dialogT.context = context;
+        const prev = StaticData.get(this._NAME);
+        StaticData.set(this._NAME, {...prev, [id] : dialogT});
+
+        console.log(StaticData.get(this._NAME));
+        return context;
     }
-    
+
     public static allClose() {
         StaticData.remove(this._NAME);
     }
 
+    private id : string | undefined;
+
+    private defaultDialog : IDialog | undefined;
+
+    public constructor(id: string, dialog: IDialog) {
+        this.id = id;
+        this.defaultDialog = dialog;
+    }
+
+    private _change(type: string, value: any) {
+        let dialogs = StaticData.get(Dialog._NAME);
+        if (!dialogs) dialogs = [];
+        let dialog = StaticData.get(Dialog._NAME)[this.id!];
+        if (!dialog) dialog = this.defaultDialog;
+        StaticData.set(Dialog._NAME, {...dialogs, [ this.id! ]: {...dialog, [type]: value }});
+    }
+
+    public title(title: string) {
+        this._change("title", title);
+    }
+    
+    public message(message: string) {
+        this._change("message", message);
+    }
+
+    public close() {
+        const { [this.id!]: _, ...dialogs } = StaticData.get(Dialog._NAME);
+        StaticData.set(Dialog._NAME, dialogs);
+    }
 }
 
 export const DialogComponent = () => {
 
-    StaticData.init(Dialog._NAME, useState<Array<IDialog> >([]));
-
-    const close = () => {
-        StaticData.pop(Dialog._NAME);
-    };
+    StaticData.init(Dialog._NAME, useState<{[id: string] : IDialogT}>({}));
 
     return (
         <>
         {
-            Object.values<IDialog>(StaticData.get(Dialog._NAME)).map((dialog, index)=>{
+            Object.keys(StaticData.get(Dialog._NAME)).map((key, index) => {
+                const dialog = StaticData.get(Dialog._NAME)[key] as IDialogT;
+                const className = "dialog" + (dialog.className ? " " + dialog.className : "");
                 return (
-                    <div className="dialog" key={index}>
+                    <div className={className} key={index}>
                         <div className="window">
-                            <h3>{dialog.title}</h3>
+                            {dialog. title &&
+                                <h3>{dialog.title}</h3>                        
+                            }
                             <div>{dialog.message}</div>
                             {
                                 dialog.buttons &&
-                                <div className="foot">
+                                <div className={"foot " + (dialog.buttonsClassName ? dialog.buttonsClassName : "")}>
                                     {
-                                        dialog.buttons.map(button => (
-                                            <a onClick={()=>{ button.onClick(close); }}>{button.text}</a>
-                                        ))
+                                        dialog.buttons.map((button, index) => {
+                                            const className = button.className ? button.className : "";
+                                            return (<a className={className} key={index} onClick={()=>{
+                                                button.onClick(dialog.context.close.bind(dialog.context)); 
+                                            }}>{button.text}</a>);
+                                        })
                                     }
                                 </div>
                             }

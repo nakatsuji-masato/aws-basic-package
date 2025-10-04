@@ -20,7 +20,7 @@ export const LoginPasswordNewChange = () => {
             return;
         }
 
-        AlertMessage.close();
+        AlertMessage.allClose();
         
         navigator(Routings.home.path);
     };

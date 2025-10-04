@@ -1,18 +1,11 @@
 import { BrowserRouter, HashRouter, Route, Routes } from "react-router-dom";
 import { ShortMessageComponent } from "./ShortMessage";
-import { AlertMessageComponent } from "./AlertMessage";
 import { DialogComponent } from "./Dialog";
 import { LoadingComponent } from "./Loading";
 import { AppConfig, RouteType } from "./App";
 
 export const Basic = () => {
     
-    if (AppConfig.backgrounds) {
-        AppConfig.backgrounds.map(func => {
-            func();
-        });
-    }
-
     const BindComponent = () => {
 
         return (
@@ -25,6 +18,19 @@ export const Basic = () => {
                         );
                     })
                 }
+            </>
+        );
+    };
+
+    const BackgroundComponent = () => {
+
+        return (
+            <>
+                {AppConfig.backgrounds && 
+                    AppConfig.backgrounds!.map(func => {
+                        func();
+                    })
+                }               
             </>
         );
     };
@@ -50,10 +56,10 @@ export const Basic = () => {
         return (
             <>
                 <ShortMessageComponent />
-                <AlertMessageComponent />
                 <DialogComponent />
                 <LoadingComponent />
                 <BindComponent />
+                <BackgroundComponent />
                 <RouteComponent />
             </>
         );

@@ -1,4 +1,7 @@
 import { App, RouteType } from "../components/App";
+import { Dialog } from "../components/Dialog";
+import { Interval } from "../components/Interval";
+import { Timeout } from "../components/Timeout";
 import { NotFound } from "../pages/NotFound";
 import { Routings } from "./Routings";
 
@@ -11,6 +14,12 @@ App({
     routings: Routings,
 
     notFoundPage: NotFound,
+
+    backgrounds: [
+        ()=>{
+            console.log("Background Functions...");
+        },
+    ],
 
     /** Cognito Setting */
     cognito: {

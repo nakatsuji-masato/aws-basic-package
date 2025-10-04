@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { AmplifyAuthority } from "../components/AmplifyAuthority";
+import { AmplifyAuthority } from "../../components/AmplifyAuthority";
 import { useNavigate } from "react-router-dom";
-import { Routings } from "../configs/Routings";
-import { AlertMessage } from "../components/AlertMessage";
+import { Routings } from "../../configs/Routings";
+import { AlertMessage } from "../../components/AlertMessage";
 
 export const LoginPasswordNewChange = () => {
     const navigator = useNavigate();

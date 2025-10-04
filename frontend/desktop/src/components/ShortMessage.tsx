@@ -59,8 +59,11 @@ export class ShortMessage {
         return context;
     }
     
+    /**
+     * All ShortMessage Close.
+     */
     public static allClose() {
-        StaticData.remove(this._NAME);
+        StaticData.set(this._NAME, {});
     }
 
     private id : string | undefined;

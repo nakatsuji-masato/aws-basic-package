@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { AmplifyAuthority } from "../components/AmplifyAuthority";
 import { useNavigate } from "react-router-dom";
-import { StaticData } from "../components/StaticData";
 import { Routings } from "../configs/Routings";
 import { AuthUser } from "aws-amplify/auth";
 
@@ -14,7 +13,7 @@ export const Header = () => {
 
         (async ()=>{
             const check = await AmplifyAuthority.check();
-            if (!check) return navigator(Routings.login.path);
+            if (!check) return navigator(Routings.login.form.path);
             setAuthData(check);
         })();
 
@@ -22,7 +21,7 @@ export const Header = () => {
 
     const onLogout = async () => {
         await AmplifyAuthority.logout();
-        navigator(Routings.login.path);
+        navigator(Routings.login.form.path);
     };
 
     return (

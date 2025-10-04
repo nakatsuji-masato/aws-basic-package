@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { AmplifyAuthority } from "../components/AmplifyAuthority";
-import { StaticData } from "../components/StaticData";
+import { AmplifyAuthority } from "../../components/AmplifyAuthority";
 import { Link, useNavigate } from "react-router-dom";
-import { Routings } from "../configs/Routings";
-import { AlertMessage } from "../components/AlertMessage";
+import { Routings } from "../../configs/Routings";
+import { AlertMessage } from "../../components/AlertMessage";
 
-export const Login = () => {
+export const LoginForm = () => {
     const navigator = useNavigate();
 
     const [ load, setLoad ] = useState<boolean>(false);
@@ -39,7 +38,7 @@ export const Login = () => {
             console.log(res);
             if (res.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED"){
                 // パスワード再設定が必要な場合
-                navigator(Routings.loginPasswordNewChange.path);
+                navigator(Routings.login.passwordNewChange.path);
                 return;
             }
         }
@@ -52,11 +51,11 @@ export const Login = () => {
             <div className="form">
                 <h2>AWS Sample Login</h2>
                 <p>UserId</p>
-                <input type="text" onChange={(e)=>{ setUsername(e.target.value); }} />
+                <input type="text" name="username" autoComplete="username" onChange={(e)=>{ setUsername(e.target.value); }} />
                 <br />
                 <br />
                 <p>Password</p>
-                <input type="password" onChange={(e)=>{ setPassword(e.target.value); }} />
+                <input type="password" name="password" autoComplete="current-password" onChange={(e)=>{ setPassword(e.target.value); }} />
                 <br />
                 <br />
                 <div className="align-center">
@@ -65,7 +64,7 @@ export const Login = () => {
                 </div>
                 <br />
                 <div className="align-center">
-                    <Link to={Routings.createUser.path}>新しいアカウントを作成</Link>
+                    <Link to={Routings.login.createUser.path}>新しいアカウントを作成</Link>
                 </div>
             </div>
         </div>

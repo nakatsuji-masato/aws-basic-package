@@ -1,8 +1,4 @@
-import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
-import { AmplifyAuthority } from "../components/AmplifyAuthority";
-import { Routings } from "../configs/Routings";
 import { Dialog } from "../components/Dialog";
 import { Test1Dialog } from "../dialogs/Test1Dialog";
 import { Loading } from "../components/Loading";
@@ -13,12 +9,6 @@ import { AlertMessage } from "../components/AlertMessage";
 export const Home = () => {
     const navigator = useNavigate();
     
-    useEffect(()=>{
-        (async ()=>{
-            if (!await AmplifyAuthority.check()) return navigator(Routings.login.path);
-        })();
-    }, [])
-
     const showShortMessage = () => {
         const d = new Date();
         ShortMessage.open({
@@ -35,6 +25,9 @@ export const Home = () => {
     const showAlertMessage = () => {
         AlertMessage.open("エラーメッセージ表示中です");
 
+        setTimeout(()=>{
+            AlertMessage.allClose();
+        }, 3000);
     };
 
     const openDialog1 = () => {

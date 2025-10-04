@@ -2,7 +2,8 @@ import { BrowserRouter, HashRouter, Route, Routes } from "react-router-dom";
 import { ShortMessageComponent } from "./ShortMessage";
 import { DialogComponent } from "./Dialog";
 import { LoadingComponent } from "./Loading";
-import { AppConfig, RouteType } from "./App";
+import { AppConfig, IRoutings, RouteBase, RouteType } from "./App";
+import { JSX } from "react";
 
 export const Basic = () => {
     
@@ -35,18 +36,37 @@ export const Basic = () => {
         );
     };
 
+
     const RouteComponent = () => {
+
+        const component = (routings: IRoutings ) : JSX.Element => {
+
+            return (
+                <>
+                    {Object.values(routings).map((routing, index) => {
+                        if (routing instanceof RouteBase) {
+                            const element = <routing.element />
+                            return (<Route path={routing.path} element={element} key={index} />);
+                        }
+                        else {
+                            return component(routing);
+                        }
+                        // else {
+                           // return (
+                               // </>
+                            //);
+                    })}
+                </>
+            );
+        };
 
         return (
             <Routes>
-                {Object.values(AppConfig.routings).map((routing, index) => {
-                    const element = <routing.element />
-                    return (<Route path={routing.path} element={element} key={index} />);
-                })}
+                {component(AppConfig.routings)}
                 {AppConfig.notFoundPage ?
-                <Route path="*" element={<AppConfig.notFoundPage />} />
+                    <Route path="*" element={<AppConfig.notFoundPage />} />
                 :
-                <Route path="*" element={<div>404 NotFound</div>} />
+                    <Route path="*" element={<div>404 NotFound</div>} />
                 }
             </Routes>
         );

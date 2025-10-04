@@ -10,7 +10,7 @@ export interface IDialog {
     message: string | JSX.Element,
 
     /** Dialog ClassName */
-    className?: string,
+    className?: string | Array<string>,
 
     /** Dialog Button Area ClassName */
     buttonsClassName?: string,
@@ -25,7 +25,7 @@ export interface IDialogButton {
     text: string,
 
     /** Button ClassName */
-    className?: string,
+    className?: string | Array<string>,
 
     /** Button OnClick Event */
     onClick: (close: () => void ) => void,
@@ -55,8 +55,11 @@ export class Dialog {
         return context;
     }
 
+    /**
+     * 全ダイアログ強制終了
+     */
     public static allClose() {
-        StaticData.remove(this._NAME);
+        StaticData.set(this._NAME, {});
     }
 
     private id : string | undefined;
@@ -99,7 +102,10 @@ export const DialogComponent = () => {
         {
             Object.keys(StaticData.get(Dialog._NAME)).map((key, index) => {
                 const dialog = StaticData.get(Dialog._NAME)[key] as IDialogT;
-                const className = "dialog" + (dialog.className ? " " + dialog.className : "");
+                if (dialog.className) {
+                    if (typeof dialog.className === "string") dialog.className = [ dialog.className ];
+                }
+                const className = "dialog" + (dialog.className ? " " + (dialog.className as Array<string>).join(" ") : "");
                 return (
                     <div className={className} key={index}>
                         <div className="window">
@@ -112,7 +118,10 @@ export const DialogComponent = () => {
                                 <div className={"foot " + (dialog.buttonsClassName ? dialog.buttonsClassName : "")}>
                                     {
                                         dialog.buttons.map((button, index) => {
-                                            const className = button.className ? button.className : "";
+                                            if (button.className) {
+                                                if (typeof button.className === "string") button.className = [ button.className ];
+                                            }
+                                            const className = button.className ? (button.className as Array<string>).join(" ") : "";
                                             return (<a className={className} key={index} onClick={()=>{
                                                 button.onClick(dialog.context.close.bind(dialog.context)); 
                                             }}>{button.text}</a>);

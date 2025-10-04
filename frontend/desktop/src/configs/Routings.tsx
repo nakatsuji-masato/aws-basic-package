@@ -1,51 +1,39 @@
+import { Rtn } from "../components/App";
 import { ApiView } from "../pages/api";
-import { CreateUser } from "../pages/createUser";
+import { CreateUser } from "../pages/login/createUser";
 import { Home } from "../pages/home";
-import { Login } from "../pages/login";
-import { LoginPasswordNewChange } from "../pages/loginPasswordNewChange";
+import { LoginForm } from "../pages/login/loginForm";
+import { LoginPasswordNewChange } from "../pages/login/passwordNewChange";
 import { S3View } from "../pages/s3";
 import { SesSns } from "../pages/sesSns";
 
 export const Routings = {
 
     /** TOPページ */
-    home: {
-        path: "/",
-        element: Home,
-    },
+    home: Rtn("/", Home),
 
-    /** ログイン画面 */
     login: {
-        path: "/login",
-        element: Login,
-    },
 
-    /** パスワード再設定 */
-    loginPasswordNewChange: {
-        path: "/loginPasswordNewChange",
-        element: LoginPasswordNewChange,
-    },
+        /** ログイン画面 */
+        form: Rtn("/login", LoginForm),
 
-    createUser: {
-        path: "/createuser",
-        element: CreateUser,
+        /** パスワード再設定 */
+        passwordNewChange: Rtn("/login/passwordNewChange", LoginPasswordNewChange),
+
+        /** アカウント作成 */    
+        createUser: Rtn("/login/createuser", CreateUser),
     },
 
     /** API操作画面 */
-    api: {
-        path: "/api",
-        element: ApiView,
-    },
+    api: Rtn("/api", ApiView),
 
     /** S3アップロード */
-    s3: {
-        path: "/s3",
-        element: S3View,
-    },
+    s3: Rtn("/s3", S3View),
 
     /** SES送信 */
-    ses_sns: {
-        path: "/ses_sns",
-        element: SesSns,
-    },
+    ses_sns: Rtn("/ses_sns", SesSns),
+
+    aaaa: {
+        bbbbb: Rtn("/aaaa/bbbbb", SesSns),
+    }
 };

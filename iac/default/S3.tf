@@ -11,3 +11,11 @@ module "S3_Web" {
     public      = true
 }
 */
+
+module "S3_Test" {
+    source                  = "../modules/s3"
+    bucket_name             = "xxxxx-storage-test"
+    region                  = local.region
+    public_access_allow     = true
+    cors                    = true
+}

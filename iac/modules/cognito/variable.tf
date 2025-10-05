@@ -119,3 +119,8 @@ variable "post_authentication" {
   description = "ログイン成功後実行Lambda"
   default = null
 }
+
+variable "access_s3" {
+  description = "アクセス可能S3バケット"
+  default = null
+}

@@ -32,8 +32,23 @@ resource "aws_s3_bucket_website_configuration" "s3_site_website" {
 # S3バケットのパブリックアクセスブロック設定をオフにする
 resource "aws_s3_bucket_public_access_block" "s3_public_access_block" {
   bucket = aws_s3_bucket.s3bucket.id
-  block_public_acls       = var.public ? false : true
-  block_public_policy     = var.public ? false : true
-  ignore_public_acls      = var.public ? false : true
-  restrict_public_buckets = var.public ? false : true
+  block_public_acls       = var.public || var.public_access_allow ? false : true
+  block_public_policy     = var.public || var.public_access_allow ? false : true
+  ignore_public_acls      = var.public || var.public_access_allow ? false : true
+  restrict_public_buckets = var.public || var.public_access_allow ? false : true
 }
+
+# CORS設定
+resource "aws_s3_bucket_cors_configuration" "this" {
+    count = var.cors ? 1 : 0
+    bucket = aws_s3_bucket.s3bucket.id
+
+    cors_rule {
+        allowed_headers = ["*"]
+        allowed_methods = var.cors_allow_method != null ? var.cors_allow_method : ["GET", "PUT", "POST", "DELETE", "HEAD"]
+        allowed_origins = var.cors_allow_origins != null ? var.cors_allow_origins : [ "*" ]
+        expose_headers  = ["ETag"]
+        max_age_seconds = 3000
+    }
+}
+

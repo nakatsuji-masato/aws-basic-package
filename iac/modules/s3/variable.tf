@@ -29,3 +29,25 @@ variable "tags_environment" {
     type        = string
     default     = "dev"
 }
+
+variable "public_access_allow" {
+    description = "パブリックアクセス許可"
+    type        = bool
+    default     = false
+}
+
+variable "cors" {
+    description = "CORS設定"
+    type        = bool
+    default     = false
+}
+
+variable "cors_allow_origins" {
+    description = "CORS許可オリジン"
+    default = null
+}
+
+variable "cors_allow_method" {
+    description = "CORS許可メソッド"
+    default = null
+}

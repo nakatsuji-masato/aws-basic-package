@@ -1,6 +1,7 @@
 import { Amplify } from "aws-amplify";
 import { getCurrentUser, signIn, signOut, confirmSignIn, fetchAuthSession } from "aws-amplify/auth";
 import { AppConfig } from "./App";
+import { uploadData, remove, list, getProperties } from "aws-amplify/storage";
 
 export class AmplifyAuthority {
 
@@ -14,6 +15,9 @@ export class AmplifyAuthority {
         Amplify.configure({
             Auth: {
                 Cognito: AppConfig.cognito!,
+            },
+            Storage: {
+                S3: AppConfig.S3,
             },
         });
     }
@@ -91,5 +95,51 @@ export class AmplifyAuthority {
         } catch (error) {
             console.error(error);
         }
+    }
+
+    public static async s3GetList(path: string) {
+        const res = await list({
+            path: path,
+            options: {
+                pageSize: 100,                // ページあたりの件数制限（任意）
+            }
+        });
+
+        for(let n = 0 ; n < res.items.length ; n++){
+            const item = res.items[n];
+            const property = await getProperties({
+                path: item.path,
+            });
+            item.contentType = property.contentType;
+        }
+        console.log(res.items);
+        return res.items;
+    }
+
+    public static async s3Upload(file: File) {
+        
+        const res = await uploadData({
+            key: file.name,
+            data: file,
+        }).result;
+
+        return res;
+    }
+
+    public static async s3Delete(path: string) {
+        const res = await remove({ path });
+        return res;        
+    }
+
+    public static async s3Mkdir(path: string) {
+        
+        const res = await uploadData({
+            path: path + "/",
+            data: new Blob(['']),
+            options: {
+                contentType: 'application/x-directory',
+            }
+        })
+        return res;
     }
 }

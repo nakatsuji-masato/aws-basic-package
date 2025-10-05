@@ -31,4 +31,9 @@ App({
             { domain: "https://api.nktj2025.xyz" }
         ],
     },
+
+    S3: {
+        bucket: "xxxxx-storage-test",
+        region: "ap-northeast-1"
+    },
 });

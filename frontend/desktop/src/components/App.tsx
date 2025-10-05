@@ -31,6 +31,13 @@ export interface CognitoInfo {
     }>,
 }
 
+export interface S3 {
+
+    bucket: string,
+
+    region: string,
+}
+
 export enum RouteType {
     Hash,
     Browser,
@@ -50,6 +57,9 @@ export interface IApp {
 
     /** Cognito Authorication Settings. */
     cognito?: CognitoInfo,
+
+    /** S3 Access Settings */
+    S3: S3,
 }
 
 export let AppConfig : IApp;

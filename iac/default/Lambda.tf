@@ -44,6 +44,9 @@ locals {
         WebSocket_Default = {
             name = "WebSocket_Default"
         }
+        cognito_post_authentication = {
+            name = "cognito_post_authentication"
+        }
     }
 }
 

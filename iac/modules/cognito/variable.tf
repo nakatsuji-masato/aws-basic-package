@@ -109,3 +109,13 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "pre_sign_up" {
+  description = "ログイン実行前Lambda"
+  default = null
+}
+
+variable "post_authentication" {
+  description = "ログイン成功後実行Lambda"
+  default = null
+}

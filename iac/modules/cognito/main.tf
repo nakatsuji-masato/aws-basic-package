@@ -61,6 +61,25 @@ resource "aws_cognito_user_pool" "pool" {
     email_subject         = var.verification_message_template_email_subject
     sms_message           = var.verification_message_template_sms_message
   }
+
+  # トリガー実施Lambdaの追加
+  dynamic lambda_config {
+    for_each = var.post_authentication != null || var.pre_sign_up != null ? [1] : []
+    content {
+      post_authentication = var.post_authentication != null ? var.post_authentication.arn : null
+      pre_sign_up         = var.pre_sign_up != null ? var.pre_sign_up.arn : null
+    }
+  } 
+}
+
+# ログイン時の実行用Lambdaの指定がある場合は権限許可を追加
+resource "aws_lambda_permission" "allow_cognito" {
+  count         = var.post_authentication != null || var.pre_sign_up != null ? 1 : 0
+  statement_id  = "AllowExecutionFromCognito"
+  action        = "lambda:InvokeFunction"
+  function_name = var.post_authentication.name
+  principal     = "cognito-idp.amazonaws.com"
+  source_arn    = aws_cognito_user_pool.pool.arn
 }
 
 # Create User Pool Client
@@ -140,6 +159,7 @@ resource "aws_iam_role" "cognito_authenticated_role" {
     Name        = "${var.prefix}-${var.environment}-cognito-authenticated-role"
     Environment = var.environment
   }
+  
 }
 
 ################################################################################

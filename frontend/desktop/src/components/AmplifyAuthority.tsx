@@ -98,11 +98,9 @@ export class AmplifyAuthority {
     }
 
     public static async s3GetList(path: string) {
+        console.log(path);
         const res = await list({
             path: path,
-            options: {
-                pageSize: 100,                // ページあたりの件数制限（任意）
-            }
         });
 
         for(let n = 0 ; n < res.items.length ; n++){
@@ -116,10 +114,10 @@ export class AmplifyAuthority {
         return res.items;
     }
 
-    public static async s3Upload(file: File) {
+    public static async s3Upload(currentPath: string, file: File) {
         
         const res = await uploadData({
-            key: file.name,
+            path: currentPath + "/" + file.name,
             data: file,
         }).result;
 
@@ -134,7 +132,7 @@ export class AmplifyAuthority {
     public static async s3Mkdir(path: string) {
         
         const res = await uploadData({
-            path: path + "/",
+            path: path,
             data: new Blob(['']),
             options: {
                 contentType: 'application/x-directory',

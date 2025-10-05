@@ -28,7 +28,7 @@ export const Routings = {
     api: Rtn("/api", ApiView),
 
     /** S3アップロード */
-    s3: Rtn("/s3", S3View),
+    s3: Rtn("/s3/?", S3View),
 
     /** SES送信 */
     ses_sns: Rtn("/ses_sns", SesSns),

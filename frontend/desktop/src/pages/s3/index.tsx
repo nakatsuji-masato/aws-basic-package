@@ -1,81 +1,50 @@
-import { useEffect, useRef, useState } from "react";
-import { AmplifyAuthority } from "../components/AmplifyAuthority";
-import { Layout } from "../ui/Layout";
-import { Dialog } from "../components/Dialog";
+import { useEffect, useState } from "react";
+import { AmplifyAuthority } from "../../components/AmplifyAuthority";
+import { Layout } from "../../ui/Layout";
+import { Confirm } from "../../components/Confirm";
+import { InputDialog } from "../../components/InputDialog";
 
 export const S3View = () => {
 
     const [ current, setCurrent ] = useState<string>("public");
     const [ list, setList ] = useState<Array<{ path: string, size?: number, contentType?: string }>>([]);
 
-    const getList = async () => {
-        const res = await AmplifyAuthority.s3GetList(current);
+    const getList = async (path?: string) => {
+        if (!path) path = current;
+        const res = await AmplifyAuthority.s3GetList(path);
         setList(res);
     };
 
     const upload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files![0];
-        await AmplifyAuthority.s3Upload(file);
+        await AmplifyAuthority.s3Upload(current, file);
         getList();
     };
 
     const delFile = async(path: string) => {
-        Dialog.open({
-            message: path + " を削除しますか?",
-            buttons: [
-                {
-                    text: "キャンセル",
-                    onClick: (close) => {
-                        close();
-                    },
-                },
-                {
-                    text: "削除",
-                    className: "delete",
-                    onClick: async (close) => {
-                        const res = await AmplifyAuthority.s3Delete(path);
-                        console.log(res);
-                        getList();
-                        close();
-                    },
-                }
-            ]
-        })
+
+        if(!await Confirm(path + " を削除しますか?")) return; 
+
+        const res = await AmplifyAuthority.s3Delete(path);
+        console.log(res);
+        getList();
     };
 
-        const input = useRef<HTMLInputElement>(null);
-    const makeFolder = () => {
+    const makeFolder = async () => {
 
-        Dialog.open({
-            title: "フォルダー作成",
-            message: (
-                <>
-                    <div>作成するフォルダー名</div>
-                    <input type="text" ref={input} />
-                </>
-            ),
-            buttons: [
-                {
-                    text: "キャンセル",
-                    onClick: (close)=>{
-                        close();
-                    },
-                },
-                {
-                    text: "作成",
-                    onClick: async (close) => {
-                        const res = await AmplifyAuthority.s3Mkdir(current + "/" +input.current?.value!);
-                        console.log(res);
-                        getList();
-                        close();
-                    },
-                },
-            ],
-        });
+        const folderName = await InputDialog("作成するフォルダー名を入力してください");
 
-        return (
-            <></>
-        );
+        if (!folderName) return;
+        const res = await AmplifyAuthority.s3Mkdir(current + "/" +folderName);
+        console.log(res);
+        setTimeout(()=>{
+            getList();
+        }, 100);
+    };
+
+    const onLink = (path: string) => {
+        setCurrent(path);
+        getList(path);
     };
 
     useEffect(()=>{
@@ -114,7 +83,9 @@ export const S3View = () => {
 
                                     {
                                         item.contentType === "application/x-directory" ?
-                                            <td colSpan={3}>{item.path}</td>
+                                            <td colSpan={3}>
+                                                <a onClick={()=>{ onLink(item.path);}}>{item.path}</a>
+                                            </td>
                                         :
                                         <>
                                             <td>{item.path}</td>

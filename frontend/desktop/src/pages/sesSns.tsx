@@ -1,13 +1,47 @@
+import { useState } from "react";
 import { Layout } from "../ui/Layout";
+import { AmplifyAuthority } from "../components/AmplifyAuthority";
 
 export const SesSns = () => {
 
+    const [ smsEmail, setSmsEmail ] = useState<string>();
+    const [ smsMessage, setMsmMessage ] = useState<string>();
+    const [ snsMessage, setSnsMessage ] = useState<string>();
+
+    const onSMSSend = async() => {
+
+        /*
+        const res = await AmplifyAuthority.api("/send_mail");
+        */
+
+    };
+
+    const onSnsSend = async() => {
+
+    };
+
     return (
         <Layout>
-            <div>送信先のメールアドレスを入れてください</div>
+            <h3>AmaoznSES Test</h3>
+            <div>送信先メールアドレス</div>
+            <input type="text" style={{ width: "100%" }} onChange={(e)=>{ setSmsEmail(e.target.value); }} />
             <br />
-            <input type="text" />
-            <button>送信</button>
+            <br />
+            <div>メッセージ内容</div>
+            <textarea defaultValue="AmazonSESを使ったメール通知テストです..." style={{ height: 100 }} onChange={(e)=>{ setMsmMessage(e.target.value);}} />
+            <br />
+            <br />
+            <button onClick={onSMSSend}>送信</button>
+            <br />
+            <br />
+            <hr />
+            <br />
+            <h3>AmazonSNS Test</h3>
+            <div>メッセージ内容</div>
+            <textarea defaultValue="AmazonSNSでの通知テストです..." style={{ height: 100 }} onChange={(e)=>{ setSnsMessage(e.target.value);}} />
+            <br />
+            <br />
+            <button onClick={onSnsSend}>送信</button>
         </Layout>
     );
 };

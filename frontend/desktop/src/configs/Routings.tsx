@@ -6,6 +6,7 @@ import { LoginForm } from "../pages/login/loginForm";
 import { LoginPasswordNewChange } from "../pages/login/passwordNewChange";
 import { S3View } from "../pages/s3";
 import { SesSns } from "../pages/sesSns";
+import { DynamoDBView } from "../pages/dynamoDb";
 
 export const Routings = {
 
@@ -29,6 +30,9 @@ export const Routings = {
 
     /** S3アップロード */
     s3: Rtn("/s3/?", S3View),
+
+    /** DynamoDB */
+    dynamoDb: Rtn("/dynamo_db", DynamoDBView),
 
     /** SES送信 */
     ses_sns: Rtn("/ses_sns", SesSns),

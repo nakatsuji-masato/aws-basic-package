@@ -20,57 +20,41 @@ module "API01_Authorizer" {
 }
 
 # エンドポイント設定 
-
-# Test1
-module "API01_Test1" {
-  source                = "../modules/restApi/endpoint"
-  api                   = module.API01
-  root                  = "test1"
-  lambda                = module.Lambda.Test1
-  authorization         = "COGNITO_USER_POOLS"
-  authorizer_id         = module.API01_Authorizer.id
+locals {
+  api_endpoints = [
+    {
+      root      = "test1"
+      lambda    = module.Lambda.Test1
+    },
+    {
+      root      = "test2"
+      lambda    = module.Lambda.Test2
+    },
+    {
+      root      = "t3"
+      method    = "POST"
+      lambda    = module.Lambda.Test3
+    },
+    {
+      root      = "send_mail_test"
+      method    = "POST"
+      lambda    = module.Lambda.send_mail_test
+    },
+    {
+      root      = "send_sns_test"
+      method    = "POST"
+      lambda    = module.Lambda.send_sns_test
+    }
+  ]
 }
 
-# Test2
-module "API01_Test2" {
+module "API01_Endpoints" {
+  count                 = length(local.api_endpoints)
   source                = "../modules/restApi/endpoint"
   api                   = module.API01
-  root                  = "test2"
-  lambda                = module.Lambda.Test2
-  cors                  = true
-  authorization         = "COGNITO_USER_POOLS"
-  authorizer_id         = module.API01_Authorizer.id
-}
-
-# Test3
-module "API01_Test3" {
-  source                = "../modules/restApi/endpoint"
-  api                   = module.API01
-  root                  = "t3"
-  method                = "POST"
-  lambda                = module.Lambda.Test3
-  authorization         = "COGNITO_USER_POOLS"
-  authorizer_id         = module.API01_Authorizer.id
-}
-
-# send_mail_test
-module "API01_SendMailTest" {
-  source                = "../modules/restApi/endpoint"
-  api                   = module.API01
-  root                  = "send_mail_test"
-  lambda                = module.Lambda.send_mail_test
-  method                = "POST"
-  cors                  = true
-  authorization         = "COGNITO_USER_POOLS"
-  authorizer_id         = module.API01_Authorizer.id
-}
-
-module "API01_SendSnsTest" {
-  source                = "../modules/restApi/endpoint"
-  api                   = module.API01
-  root                  = "send_sns_test"
-  lambda                = module.Lambda.send_sns_test
-  method                = "POST"
+  root                  = local.api_endpoints[count.index].root
+  lambda                = local.api_endpoints[count.index].lambda
+  method                = lookup(local.api_endpoints[count.index], "method", "GET")
   cors                  = true
   authorization         = "COGNITO_USER_POOLS"
   authorizer_id         = module.API01_Authorizer.id  
@@ -81,18 +65,8 @@ module "API01_Deployment" {
     source = "../modules/restApi/deployment"
     api = module.API01
     stage = "dev"
-    trigger_redeploy = sha256(jsonencode([
-        module.Lambda.Test1,
-        module.Lambda.Test2,
-        module.Lambda.Test3,
-        module.Lambda.send_mail_test,
-        module.Lambda.send_sns_test,
-    ])) 
+    trigger_redeploy = sha256(jsonencode(module.API01_Endpoints)) 
     depends_on = [
-        module.API01_Test1.integration,
-        module.API01_Test2.integration,
-        module.API01_Test3.integration,
-        module.API01_SendMailTest.integration,
-        module.API01_SendSnsTest.integration,
+      module.API01_Endpoints
     ]
 }

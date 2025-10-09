@@ -5,6 +5,8 @@ import { Loading } from "../components/Loading";
 import { Layout } from "../ui/Layout";
 import { ShortMessage } from "../components/ShortMessage";
 import { AlertMessage } from "../components/AlertMessage";
+import { Navi } from "../components/Navi";
+import { Routings } from "../configs/Routings";
 
 export const Home = () => {
     const navigator = useNavigate();
@@ -52,6 +54,10 @@ export const Home = () => {
         }, 5000);
     }
 
+    const onPage2 = () => {
+        Navi.go(Routings.page2.path, { id: (Math.random()*1000) });
+    };
+
     return (
         <Layout>
             <div>Hallo!</div>
@@ -59,7 +65,7 @@ export const Home = () => {
             <p><button onClick={showAlertMessage}>AlertMessage Open</button></p>
             <p><button onClick={openDialog1}>Dialog Open</button></p>
             <p><button onClick={openLoading}>Loading Open</button></p>
-            <Link to="/page1">Page1へ</Link>
+            <a onClick={onPage2}>Page2へ</a>
         </Layout>
     );
 }

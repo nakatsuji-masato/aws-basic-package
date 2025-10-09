@@ -57,6 +57,16 @@ locals {
                 }
             ]      
         }
+        send_sns_test = {
+            name = "send_sns_test"
+            policyStatements = [
+                {
+                    "Effect": "Allow",
+                    "Action": [ "sns:Publish" ],
+                    "Resource": "*"
+                }
+            ]
+        }
     }
 }
 

@@ -4,6 +4,7 @@ import { DialogComponent } from "./Dialog";
 import { LoadingComponent } from "./Loading";
 import { AppConfig, IRoutings, RouteBase, RouteType } from "./App";
 import { JSX } from "react";
+import { NaviComponent } from "./Navi";
 
 export const Basic = () => {
     
@@ -81,6 +82,7 @@ export const Basic = () => {
                 <BindComponent />
                 <BackgroundComponent />
                 <RouteComponent />
+                <NaviComponent />
             </>
         );
     };

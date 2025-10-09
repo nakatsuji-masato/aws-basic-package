@@ -7,11 +7,14 @@ import { LoginPasswordNewChange } from "../pages/login/passwordNewChange";
 import { S3View } from "../pages/s3";
 import { SesSns } from "../pages/sesSns";
 import { DynamoDBView } from "../pages/dynamoDb";
+import { Page2 } from "../pages/Page2";
 
 export const Routings = {
 
     /** TOPページ */
     home: Rtn("/", Home),
+
+    page2: Rtn("/page1/:id?", Page2),
 
     login: {
 

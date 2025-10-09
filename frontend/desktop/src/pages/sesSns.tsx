@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Layout } from "../ui/Layout";
 import { AmplifyAuthority } from "../components/AmplifyAuthority";
+import { Dialog } from "../components/Dialog";
 
 export const SesSns = () => {
 
@@ -20,15 +21,41 @@ export const SesSns = () => {
 
         console.log(res);
 
-
-        /*
-        const res = await AmplifyAuthority.api("/send_mail");
-        */
-
+        Dialog.open({
+            message: "メール配信が完了しました",
+            buttons: [
+                {
+                    text: "OK",
+                    onClick: (close)=>{
+                        close();
+                    },
+                },
+            ],
+        });
     };
 
     const onSnsSend = async() => {
 
+        const res = await AmplifyAuthority.api("/send_sns_test", {
+            method: "POST",
+            body: JSON.stringify({
+                message: snsMessage,
+            })
+        });
+
+        console.log(res);
+
+        Dialog.open({
+            message: "SNSメール通知が完了しました",
+            buttons: [
+                {
+                    text: "OK",
+                    onClick: (close)=>{
+                        close();
+                    },
+                },
+            ],
+        });
     };
 
     return (

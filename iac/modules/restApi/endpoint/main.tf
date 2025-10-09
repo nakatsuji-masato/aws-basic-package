@@ -68,6 +68,10 @@ resource "aws_api_gateway_integration_response" "options_cors_integration_respon
   response_templates = {
     "application/json" = ""
   }
+  # OPTIONSメソッド用のMOCK Integrationが作成された後にこのリソースが作成されるように依存関係を明示的に定義
+  depends_on = [
+    aws_api_gateway_integration.options_integration
+  ]
 }
 
 # 現在のproviderのregion情報を取得

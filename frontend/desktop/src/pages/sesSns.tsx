@@ -10,6 +10,17 @@ export const SesSns = () => {
 
     const onSMSSend = async() => {
 
+        const res = await AmplifyAuthority.api("/send_mail_test", {
+            method: "POST",
+            body: JSON.stringify({
+                send: smsEmail,
+                message: smsMessage,
+            })
+        });
+
+        console.log(res);
+
+
         /*
         const res = await AmplifyAuthority.api("/send_mail");
         */

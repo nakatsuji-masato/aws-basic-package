@@ -53,6 +53,19 @@ module "API01_Test3" {
   authorizer_id         = module.API01_Authorizer.id
 }
 
+# send_mail_test
+module "API01_SendMailTest" {
+  source                = "../modules/restApi/endpoint"
+  api                   = module.API01
+  root                  = "send_mail_test"
+  lambda                = module.Lambda.send_mail_test
+  method                = "POST"
+  cors                  = true
+  authorization         = "COGNITO_USER_POOLS"
+  authorizer_id         = module.API01_Authorizer.id
+}
+
+
 # APIデプロイメント
 module "API01_Deployment" {
     source = "../modules/restApi/deployment"
@@ -62,10 +75,12 @@ module "API01_Deployment" {
         module.Lambda.Test1,
         module.Lambda.Test2,
         module.Lambda.Test3,
-    ]))
+        module.Lambda.send_mail_test,
+    ])) 
     depends_on = [
         module.API01_Test1.integration,
         module.API01_Test2.integration,
         module.API01_Test3.integration,
+        module.API01_SendMailTest.integration,
     ]
 }

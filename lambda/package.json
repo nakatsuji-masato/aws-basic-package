@@ -3,6 +3,7 @@
     "@types/node": "^24.2.0"
   },
   "dependencies": {
+    "@aws-sdk/client-ses": "^3.901.0",
     "adm-zip": "^0.5.16",
     "esbuild": "^0.25.8"
   }

@@ -47,6 +47,16 @@ locals {
         cognito_post_authentication = {
             name = "cognito_post_authentication"
         }
+        send_mail_test = {
+            name = "send_mail_test"      
+            policyStatements  = [
+                {
+                    "Effect": "Allow"
+                    "Action": [ "ses:SendEmail" ]
+                    "Resource": "*"
+                }
+            ]      
+        }
     }
 }
 

@@ -17,6 +17,21 @@ variable "mfa_configuration" {
   default     = "OFF"  
 }
 
+variable "mfa_sms" {
+  description = "MFA SMS設定"
+  type = object({
+    external_id = string
+    arn = string
+  })
+  default = null
+}
+
+variable "mfa_totp" {
+  description = "MFA TOTP設定"
+  type        = bool
+  default     = false
+}
+
 variable "verification_message_template_email_option" {
   description = "検証メッセージ 検証方法"
   type        = string

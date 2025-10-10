@@ -25,6 +25,25 @@ resource "aws_cognito_user_pool" "pool" {
   # MfaConfigurationは "OFF", "ON", "OPTIONAL" のいずれか
   mfa_configuration = var.mfa_configuration
 
+  # SMS Case
+  dynamic sms_configuration {
+    for_each = var.mfa_sms != null ? [1] : []
+    content {
+      external_id    = var.mfa_sms.external_id
+      sns_caller_arn = var.mfa_sms.arn
+    }
+  }
+  
+  auto_verified_attributes = var.mfa_sms != null ? [ "phone_number" ] : null
+
+  #TOTP Case
+  dynamic software_token_mfa_configuration {
+    for_each = var.mfa_totp != null ? [1] : []
+    content {
+      enabled = true
+    }
+  }
+
   # ユーザーがサインアップできるかどうか
   admin_create_user_config {
     allow_admin_create_user_only = false

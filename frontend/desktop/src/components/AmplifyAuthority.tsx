@@ -1,5 +1,5 @@
 import { Amplify } from "aws-amplify";
-import { getCurrentUser, signIn, signOut, confirmSignIn, fetchAuthSession } from "aws-amplify/auth";
+import { getCurrentUser, signIn, signOut, confirmSignIn, fetchAuthSession, signUp, fetchMFAPreference } from "aws-amplify/auth";
 import { AppConfig } from "./App";
 import { uploadData, remove, list, getProperties } from "aws-amplify/storage";
 
@@ -36,6 +36,34 @@ export class AmplifyAuthority {
             const res = await signIn({username, password});
             return res;
         } catch (error) {
+            return false;
+        }
+    }
+
+    public static async getMfa() {
+        try {
+            const res = await fetchMFAPreference();
+            return res;
+        } catch (error) {
+            return null;            
+        }
+    }
+
+    public static async signUp(email: string, username: string, password: string) {
+        try {
+            const result = await signUp({
+                username,
+                password,
+                options: {
+                    userAttributes: {
+                        email,
+                    },
+                },
+            });
+            console.log('Sign up success:', result);
+            return true;
+        } catch (error) {
+            console.error('Sign up error:', error);
             return false;
         }
     }

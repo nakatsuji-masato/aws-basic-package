@@ -9,6 +9,53 @@ locals {
   identity_pool_name    = "${local.name}-identity"
 }
 
+data "aws_caller_identity" "current" {
+  count = var.mfa_sms ? 1 : 0
+}
+
+resource "aws_iam_role" "cognito_sms_role" {
+  count = var.mfa_sms ? 1 : 0
+  name = "${local.name}-Cognito-SMS-Role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Effect = "Allow",
+        Principal = {
+          Service = "cognito-idp.amazonaws.com"
+        },
+        Action = "sts:AssumeRole",
+        Condition = {
+          StringEquals = {
+            "sts:ExternalId" = "${local.name}-your-external-id"
+          }
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy" "cognito_sms_policy" {
+  count = var.mfa_sms ? 1 : 0
+  name = "${local.name}-Cognito-SMS-Policy"
+  role = aws_iam_role.cognito_sms_role[0].id
+
+  policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Effect = "Allow",
+        Action = [
+          "sns:Publish"
+        ],
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+
 # Create User Pool
 resource "aws_cognito_user_pool" "pool" {
   name = local.user_pool_name
@@ -27,18 +74,18 @@ resource "aws_cognito_user_pool" "pool" {
 
   # SMS Case
   dynamic sms_configuration {
-    for_each = var.mfa_sms != null ? [1] : []
+    for_each = var.mfa_sms ? [1] : []
     content {
-      external_id    = var.mfa_sms.external_id
-      sns_caller_arn = var.mfa_sms.arn
+      external_id    = "${local.name}-your-external-id"
+      sns_caller_arn = aws_iam_role.cognito_sms_role[0].arn
     }
   }
   
-  auto_verified_attributes = var.mfa_sms != null ? [ "phone_number" ] : null
-
+  auto_verified_attributes = var.mfa_configuration == "OPTIONAL" ? [ "email", "phone_number"] : var.mfa_sms ? [ "phone_number" ] : [ "email" ]
+  
   #TOTP Case
   dynamic software_token_mfa_configuration {
-    for_each = var.mfa_totp != null ? [1] : []
+    for_each = var.mfa_totp ? [1] : []
     content {
       enabled = true
     }
@@ -68,8 +115,9 @@ resource "aws_cognito_user_pool" "pool" {
     }
   }
 
-  # ユーザー名として使用する属性 (email or phone_number)
-  username_attributes = ["email"]
+  # ユーザー名として使用する属性
+  # ※ これ変更するとユーザープールが再作成されてしまうので注意
+  alias_attributes = ["email"]
 
   tags = var.tags 
   

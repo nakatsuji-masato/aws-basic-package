@@ -8,7 +8,7 @@ import { S3View } from "../pages/s3";
 import { SesSns } from "../pages/sesSns";
 import { DynamoDBView } from "../pages/dynamoDb";
 import { Page2 } from "../pages/Page2";
-import { Mfa } from "../pages/login/mfa";
+import { Mfa } from "../pages/mfa";
 import { MfaCode } from "../pages/login/mfa_code";
 
 export const Routings = {
@@ -31,8 +31,13 @@ export const Routings = {
         /** アカウント作成 */    
         createUser: Rtn("/login/createuser", CreateUser),
 
+    },
+
+    settings: {
+
         /** MFA設定 */
         mfa: Rtn("/login/mfa", Mfa),
+
     },
 
     /** API操作画面 */

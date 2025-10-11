@@ -11,7 +11,8 @@ export const Sidemenu = () => {
                 <p><Link to={Routings.s3.path}>S3 Upload</Link></p>
                 <p><Link to={Routings.dynamoDb.path}>DyanmoDB</Link></p>
                 <p><Link to={Routings.ses_sns.path}>AmazonSES/SNS</Link></p>
-
+                <hr />
+                <p><Link to={Routings.settings.mfa.path}>MFA Setting</Link></p>
             </div>
         </nav>
     );

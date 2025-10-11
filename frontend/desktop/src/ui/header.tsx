@@ -29,7 +29,7 @@ export const Header = () => {
         <h1>ABP-FRONT</h1>
         {authData &&
             <div className="auth">
-              <span>ログイン中: {authData.signInDetails?.loginId}</span>
+              <span>ログイン中: {authData.username}</span>
               <br />
               <a onClick={onLogout}>ログアウト</a>
             </div>

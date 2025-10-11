@@ -9,7 +9,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: #404040;
-  color: white;
+  color: rgb(215, 215, 215);
 }
 
 code {
@@ -99,15 +99,16 @@ main {
 
 a {
   color: lightcyan;
+  text-decoration:underline;
   cursor: pointer;
 }
 a:visited {
-  color: cyan;
+  color: rgb(135, 216, 216);
 }
 
 input, select {
   background: #303030;
-  color:white;
+  color:#d7d7d7;
   padding:0 10px;
   border:solid 1px #808080;
   outline:none;  
@@ -291,9 +292,12 @@ height:100vh;
 
 table.dd td {
   padding:5px;
+  vertical-align:top;
 }
 table.dd th {
   text-align:left;
+  vertical-align:top;
+  padding-top:10px;
 }
 table.list {
   width: 100%;

@@ -19,11 +19,8 @@ variable "mfa_configuration" {
 
 variable "mfa_sms" {
   description = "MFA SMS設定"
-  type = object({
-    external_id = string
-    arn = string
-  })
-  default = null
+  type        = bool
+  default     = false
 }
 
 variable "mfa_totp" {

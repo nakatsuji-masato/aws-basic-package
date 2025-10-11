@@ -1,7 +1,13 @@
 import { Amplify } from "aws-amplify";
-import { getCurrentUser, signIn, signOut, confirmSignIn, fetchAuthSession, signUp, fetchMFAPreference } from "aws-amplify/auth";
+import { updateMFAPreference, getCurrentUser, signIn, signOut, confirmSignIn, fetchAuthSession, signUp, fetchMFAPreference, confirmSignUp, resendSignUpCode, setUpTOTP, verifyTOTPSetup, updateUserAttribute } from "aws-amplify/auth";
 import { AppConfig } from "./App";
 import { uploadData, remove, list, getProperties } from "aws-amplify/storage";
+
+export enum MfaType {
+    None,
+    SMS,
+    TOTP,
+}
 
 export class AmplifyAuthority {
 
@@ -40,6 +46,18 @@ export class AmplifyAuthority {
         }
     }
 
+    public static async confirmSignIn(code: string) {
+        try {
+            const res = await confirmSignIn({
+                challengeResponse: code,
+            });
+            return res;
+        } catch (error){
+            console.error(error);
+            return false;
+        }
+    }
+
     public static async getMfa() {
         try {
             const res = await fetchMFAPreference();
@@ -49,25 +67,55 @@ export class AmplifyAuthority {
         }
     }
 
-    public static async signUp(email: string, username: string, password: string) {
+    public static async signUp(email: string, username: string, password: string, phone_number?: string) {
         try {
             const result = await signUp({
                 username,
                 password,
                 options: {
-                    userAttributes: {
+                    userAttributes:{
                         email,
                     },
+                    autoSignIn: true,
                 },
             });
             console.log('Sign up success:', result);
-            return true;
+            return result;
         } catch (error) {
             console.error('Sign up error:', error);
+            return;
+        }
+    }
+
+    public static async confirmSignUp(username: string, code: string) {
+        try {
+            const result = await confirmSignUp({
+                username,
+                confirmationCode: code,
+            });
+            console.log('Confirm Sign up success:', result);
+            return true;
+        } catch (error) {
+            console.error('Confirm Sign up error:', error);
             return false;
         }
     }
 
+    public static async resendSignUpCode(username: string) {
+        try {
+            const res = await resendSignUpCode({
+                username,
+            });
+            return res;
+        } catch (error) {
+            console.error('Resend Sign up Code error:', error);
+        }
+    }
+/*
+    public static async setupTOTP(username: string) {
+        return await setUpTOTP().
+    }
+*/
     public static async newPassword(password: string) {
         try {
 
@@ -91,6 +139,84 @@ export class AmplifyAuthority {
             return true;
         } catch (error) {
             return false;
+        }
+    }
+
+    public static async getTOTP(appName: string) {
+        const totp = await setUpTOTP();
+
+        const secret = totp.sharedSecret;
+        const url = totp.getSetupUri(appName);  
+
+        return {
+            secret,
+            url
+        };
+    }
+
+    public static async setMfa(type: MfaType) {
+        try {
+            if (type === MfaType.None) {
+                await updateMFAPreference({
+                    sms: "DISABLED",
+                    totp: "DISABLED",
+                });
+            }
+            else if (type === MfaType.SMS) {
+                await updateMFAPreference({
+                    sms: "PREFERRED"
+                });
+            }
+            else if (type === MfaType.TOTP) {
+                await updateMFAPreference({
+                    totp: "PREFERRED",
+                });
+            }
+            console.log("Set Mfa succes");
+            return true;
+        } catch (error) {
+            console.error(error);
+            return;
+        }
+    }
+
+    public static async verifyTotpSetup (code: string) {
+        try {
+            await verifyTOTPSetup({ code })
+        } catch (error) {
+            return;
+        }
+    }
+
+    public static async updateAttributes(values: {[name: string] : string}) {
+        try {
+            const c = Object.keys(values);
+            for(let n = 0 ; n < c.length ; n++) {
+                const name = c[n];
+                const value = values[name];
+                const res = await updateUserAttribute({
+                    userAttribute: {
+                        attributeKey: name,
+                        value,
+                    },
+                });
+                console.log(res);
+            }
+            return true;
+        } catch (error) {
+            console.error(error);
+            return;
+        }
+    }
+
+    public static async verifyCurrentUserAttribute(codeName: string) {
+        try {
+
+        } catch (error) {
+            console.error(error);
+            return;
+
+
         }
     }
 

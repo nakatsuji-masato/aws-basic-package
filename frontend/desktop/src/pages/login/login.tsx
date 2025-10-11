@@ -34,6 +34,8 @@ export const Login = () => {
         setLoad(false);        
         AlertMessage.allClose();
 
+        console.log(res);
+
         if (!res.isSignedIn) {
             console.log(res);
             if (res.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED"){
@@ -41,10 +43,8 @@ export const Login = () => {
                 Navi.go(Routings.login.passwordNewChange.path);
                 return;
             }
-        }
-        else {
             // MFA認証が必要かどうかの確認
-            if (
+            else if (
                 res.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_TOTP_CODE" ||
                 res.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_SMS_CODE"
             ) {
@@ -54,7 +54,6 @@ export const Login = () => {
                 return;
             }
         }
-
         Navi.go(Routings.home.path);
     };
 
@@ -73,7 +72,7 @@ export const Login = () => {
                         <tr>
                             <th>Password</th>
                             <td>
-                                <input type="password" name="password" autoComplete="current-password" onChange={(e)=>{ setPassword(e.target.value); }} />
+                                <input type="password" name="password" onChange={(e)=>{ setPassword(e.target.value); }} />
                             </td>
                         </tr>
                     </tbody>

@@ -16,14 +16,19 @@ export const MfaCode = () => {
         if (value.length !== 6) return;
         // 6桁になったらMFA認証処理
 
-        console.log("MFA Code Authority.....");
-
         setLoad(true);
-        setTimeout(()=>{
+
+        const res = await AmplifyAuthority.confirmSignIn(value);
+        console.log(res);
+
+        if (!res) {
             setLoad(false);
-            AlertMessage.open("SMS authentication failed.");
+            AlertMessage.open("認証コードが異なります");
             input.current!.value="";
-        }, 4000);
+            return;
+        }
+
+        Navi.go(Routings.home.path);
     };
 
     const onResend = () => {

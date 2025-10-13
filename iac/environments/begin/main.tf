@@ -24,7 +24,7 @@ resource "aws_s3_bucket" "tfstate" {
     }
 }
 
-# tfstate共有用S3バケットが存在しない場合はバケット作成
+# Route53ホストゾーン設定
 resource "aws_route53_zone" "zone" {
     name = local.domain
 
@@ -33,6 +33,8 @@ resource "aws_route53_zone" "zone" {
     }
 }
 
+# 完了後にネームサーバー情報を表示
+# お名前.com等で取得したドメインはその管理画面にて下記表示されたネームサーバー情報を設定
 output "name_servers" {
   description = "Name servers for the hosted zone"
   value       = aws_route53_zone.zone.name_servers

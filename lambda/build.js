@@ -64,7 +64,7 @@ const createHash = (filePath) => {
         hashJson[name] = nowHash;
     }
 
-    fs.writeFileSync("./hash.json", JSON.stringify(hashJson));
+    fs.writeFileSync("./hash.json", JSON.stringify(hashJson, null, "    "));
 
     console.log("...Lambda Build OK.");
 })();

@@ -1,4 +1,7 @@
 {
+  "scripts": {
+     "build": "node build"
+  },
   "devDependencies": {
     "@types/node": "^24.2.0"
   },

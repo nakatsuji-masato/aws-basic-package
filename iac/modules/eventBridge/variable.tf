@@ -25,7 +25,7 @@ variable "target" {
 }
 
 variable "target_arn" {
-  description = "ターゲットARN"
+  description = "SNS用ターゲットARN"
   type = string
 }
 
@@ -38,5 +38,5 @@ variable "lambda_name" {
 variable "sns_message" {
   description = "SNSメッセージ"
   type = string
-  default = "EventBridgeからの通知をしています"
+  default = "EventBridgeからの通知メッセージです"
 }

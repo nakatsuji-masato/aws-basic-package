@@ -1,0 +1,6 @@
+{
+    "scripts": {
+        "plan": "terraform init && terraform validate && terraform plan",
+        "apply": "terraform apply"
+    }
+}

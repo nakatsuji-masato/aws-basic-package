@@ -11,7 +11,7 @@ locals {
   region = "ap-northeast-1"
 }
 
-// プロバイダ設定、プロファイル指定
+// プロバイダ設定 (AWS)
 terraform {
   required_providers {
     aws = {
@@ -21,6 +21,7 @@ terraform {
   }
 }
 
+// プロファイル、リージョン指定
 provider "aws" {
   region = local.region
   profile = local.prefix

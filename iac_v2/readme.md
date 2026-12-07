@@ -19,7 +19,7 @@ workspace
     L pig
     L cat
     L dog
-    L cat_dog
+    L pig_cat_dog
     L change_cat_dog
 ```
 
@@ -35,7 +35,7 @@ workspace
 |pig|開発用ワークスペース。|
 |cat|Blue Green Deployment (cat)|
 |dog|Blue Green Deployment (dog)|
-|cat_dog|cat、dogでの共用リソース管理用|
+|pig_cat_dog|pig, cat、dogでの共用リソース管理用|
 |change_cat_dog|catとdogのアクティブ切替用|
 
 コードの追記・変更等はワークスペース内の``.tf``ファイル内では極力実施しないこと。  
@@ -49,8 +49,9 @@ workspace
 - 開発はpigのみ、本番はcatとdogでそれぞれ次回リリース時に交互に更新する  
 　リリース準備が整った後、change_cat_dogでアクティブ状態を切替えする。
   (Blue Green Deployment)
-- catとdog、両方で同じリソースを共用しなければならないものがある場合は  
-  cat_dogにコード記載
+- pig, cat, dogそれぞれで同じリソース設定しなければならないものがある場合は  
+  pig_cat_dogにコード記載  
+  例としてはRoute53ホストゾーンやそれのACM証明書、およびRoute53レコード対応等
 - Lambdaを追加する場合はTerraformのコード変更と、  
   事前にLambda関数のビルドバンドル化+Zip圧縮を実行してからapplyをする。  
   [Lambdaのビルド対応はこちらを参照](../lambda/readme.md)

@@ -6,10 +6,17 @@
 // initialize
 // ##############################################################
 
+// アカウント情報の取得
 data "aws_caller_identity" "caller" {}
 
-// 変数
+// ローカル変数
 locals {
+  // 定数用
+  const = {
+    pig = "pig"
+    cat = "cat"
+    dog = "dog"
+  }
   prefix = "${var.prefix}-${var.environment}"
   region = var.region
   environment = var.environment

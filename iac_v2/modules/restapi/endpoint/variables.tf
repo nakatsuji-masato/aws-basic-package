@@ -1,3 +1,47 @@
+/**
+<Default REST API>
+
+// API
+module "rapi" {
+    source      = "../modules/restapi"
+    prefix      = local.prefix
+    region      = local.region
+    api_name    = "rest-api-test"
+}
+
+// APIエンドポイント
+module "rapi_endpoint" {
+    source                = "../modules/restapi/endpoint"
+    api                   = module.rapi
+    region                = local.region
+    account_id            = local.account_id
+    root                  = "endpoint01"
+    lambda                = module.lambda.api_endpoint01
+    method                = "GET"
+    cors                  = true
+    depends_on            = [ 
+        module.rapi, 
+        module.lambda.api_endpoint01 
+    ]
+}
+
+// APIデプロイメント
+module "rapi_deployment" {
+    source  = "../modules/restapi/deployment"
+    region  = local.region
+    api     = module.rapi
+    stage   = local.environment
+    trigger_redeploy = sha256(jsonencode([
+      module.rapi_endpoint,
+      module.lambda.api_endpoint01
+    ])) 
+    depends_on = [ 
+        module.rapi
+    ]
+}
+*/
+
+
 variable "api" {
     description = "API情報"
     type = object({

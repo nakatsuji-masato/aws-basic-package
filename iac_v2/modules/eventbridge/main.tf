@@ -1,5 +1,4 @@
 locals {
-
   name = "${var.name}-${var.environment}"
 }
 
@@ -33,8 +32,6 @@ resource "aws_lambda_permission" "allow_eventbridge" {
   principal           = "events.amazonaws.com"
   source_arn          = aws_cloudwatch_event_rule.cron_rule.arn
 }
-
-data "aws_caller_identity" "current" {}
 
 # ③ SNSトピック に EventBridge からの呼び出しを許可
 resource "aws_sns_topic_policy" "allow_eventbridge" {

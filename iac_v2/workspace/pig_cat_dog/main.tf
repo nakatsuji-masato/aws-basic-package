@@ -6,6 +6,14 @@
 * ----------------------------------------------
 */
 
+/**
+(補足)
+※  Route53ホストゾーン作成するドメインのドメイン取得元(お名前.com等)でのネームサーバーの設定が必要
+　　まずTerraform applyでRoute53ホストゾーンを作成後、
+    AWSコンソール画面または本apply完了後に表示されるNSレコード情報(NS_MAIN)を
+    ネームサーバー設定画面より設定する。
+*/
+
 // アカウント情報の取得
 data "aws_caller_identity" "caller" {}
 
@@ -16,6 +24,7 @@ locals {
         stg     = "stg"
         dev     = "dev"
     }
+    // 各ドメイン
     domain = {
         main    = "nktj2026.xyz"
         stg     = "stg.nktj2026.xyz"
@@ -153,6 +162,11 @@ module "route53_record_acm_validate_dev" {
         module.route53_zone_dev, 
         module.acm_dev
     ]
+}
+
+// 各NSレコード情報の出力
+output "NS_MAIN" {
+    value = module.route53_zone_main.name_servers
 }
 
 // ===============================================================

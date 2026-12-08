@@ -90,6 +90,7 @@ module "Lambda" {
 module "api-authorization" {
     source                  = "../modules/cognito"
     prefix                  = local.prefix
+    region                  = local.region
     environment             = local.environment
     name                    = "api-auth-test"
 //    post_authentication     = module.Lambda.cognito_post_authentication

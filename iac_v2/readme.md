@@ -71,13 +71,22 @@ dog
 change_cat_dog  <= cat/dog 切替
 ```
 
+### bootstrap
+
 bootstrapは初回のみ実施
+
+### pig_cat_dog
 
 pig_cat_dogはドメイン関連または証明書周りの変更  
 またはワークスペースに依存しないインフラ構築が必要な場合等はコード変更 + applyする。
 
+### pig (開発環境)
+
 pig(開発環境)はそのままpigのみで単独なのでコード変更 + applyまで実行するだけでOK。  
-pigをコード修正後、applyしで動作にDEV環境上で問題が無ければ、  
+
+### cat / dog (本番/検証環境)
+
+pigを最新状態にapplyしでDEV環境上で動作確認後、    
 今度はcatとdogのうち現時点でインアクティブ(=アクティブでない)のワークスペースをapplyする。  
 (STG環境で再度動作確認)  
 

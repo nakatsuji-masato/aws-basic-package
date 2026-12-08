@@ -16,7 +16,7 @@ resource "aws_secretsmanager_secret" "secrete_manager" {
 # 値の定義
 resource "aws_secretsmanager_secret_version" "secret_manager_values" {
     secret_id       = aws_secretsmanager_secret.secrete_manager.id
-    secret_string   = jsonencode(var.default_values)
+    secret_string   = var.default_value
     region          = var.region
     
     # 値の変更をTerraformで無視する

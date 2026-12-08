@@ -3,6 +3,7 @@ variable "zone_id" {
 }
 
 variable "acm" {
+    description = "ACM Certificate"
     type = any
 }
 

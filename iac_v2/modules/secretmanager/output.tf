@@ -1,3 +1,3 @@
-output "values" {
-    value = var.default_values
+output "value" {
+    value = var.default_value
 }

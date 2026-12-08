@@ -6,9 +6,9 @@
 */
 
 locals {
-  prefix = "debuneko"
-  environment = "cat"
-  region = "ap-northeast-1"
+  prefix        = "debuneko"
+  environment   = "cat"
+  region        = "ap-northeast-1"
 }
 
 // Terraform差分データ共有S3バケット設定

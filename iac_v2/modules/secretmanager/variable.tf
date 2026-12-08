@@ -46,7 +46,7 @@ variable "tag_managedby" {
     default = "terraform"
 }
 
-variable "default_values" {
+variable "default_value" {
     description = "初期値"
-    type = map(string)
+    type = string
 }

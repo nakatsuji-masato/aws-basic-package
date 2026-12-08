@@ -41,6 +41,48 @@ workspace
 コードの追記・変更等はワークスペース内の``.tf``ファイル内では極力実施しないこと。  
 ``default``ディレクトリ以後でコード変更する。
 
+## コマンドについて
+
+pig, cat,dog等のそれぞれのワークスペースに ``npm run plan``と``npm run apply``コマンドを用意。  
+planの場合は init + validate + pian を連続実行してくれる。
+
+必ず``npm run plan``を実施して、エラーがない状態と変更差分を確認してから``npm run apply``を実施すること。
+
+```
+$ npm run plan
+$ npm run apply
+```
+
+## 実施の順番
+
+初回は下記順番でapplyを実行
+
+```
+bootstrap       <= Terraform.tfstateファイル共有S3設定用
+    ↓
+pig_cat_dog     <= 証明書・ドメイン等の初期設定用
+    ↓
+pig 
+    ↓
+cat
+    ↓
+dog
+    ↓
+change_cat_dog  <= cat/dog 切替
+```
+
+bootstrapは初回のみ実施
+
+pig_cat_dogはドメイン関連または証明書周りの変更  
+またはワークスペースに依存しないインフラ構築が必要な場合等はコード変更 + applyする。
+
+pig(開発環境)はそのままpigのみで単独なのでコード変更 + applyまで実行するだけでOK。  
+pigをコード修正後、applyしで動作にDEV環境上で問題が無ければ、  
+今度はcatとdogのうち現時点でインアクティブ(=アクティブでない)のワークスペースをapplyする。  
+(STG環境で再度動作確認)  
+
+あとは切替日に change_cat_dog をapplyしてリリース完了。
+
 ## 補足
 
 - プロファイルは各自で設定すること (これのプロファイル名は``debuneko``)

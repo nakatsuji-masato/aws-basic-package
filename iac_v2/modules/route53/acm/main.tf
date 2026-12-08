@@ -1,6 +1,7 @@
 resource "aws_acm_certificate" "acm" {
     domain_name       = var.domain
     validation_method = var.method
+    region            = var.region
 
     // 同じ証明書で複数の証明書を扱いたい場合
     subject_alternative_names = var.subject_alternative_names
